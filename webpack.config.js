@@ -20,25 +20,9 @@ module.exports = {
     clean: true,
   },
   optimization: {
+    realContentHash: false,
     minimize: true,
     minimizer: [
-      new TerserPlugin({
-        extractComments: false,
-        terserOptions: {
-          compress: {
-            passes: 3,
-            drop_console: true,
-            drop_debugger: true,
-            pure_getters: true,
-            ecma: 2020,
-          },
-          mangle: true,
-          format: {
-            comments: false,
-            ecma: 2020,
-          },
-        },
-      }),
       new CssMinimizerPlugin({
         minimizerOptions: {
           preset: [
@@ -49,54 +33,46 @@ module.exports = {
           ],
         },
       }),
-      new HtmlMinimizerPlugin({
-        minimizerOptions: {
-          collapseBooleanAttributes: true,
-          collapseWhitespace: true,
-          conservativeCollapse: false,
-          decodeEntities: true,
-          html5: true,
-          keepClosingSlash: true,
-          minifyCSS: {
-            level: 2,
-          },
-          minifyJS: true,
-          minifyURLs: false,
-          removeAttributeQuotes: true,
-          removeComments: true,
-          removeEmptyAttributes: false,
-          removeRedundantAttributes: true,
-          removeScriptTypeAttributes: true,
-          removeStyleLinkTypeAttributes: true,
-          sortAttributes: true,
-          sortClassName: true,
-          useShortDoctype: true,
-        },
-      }),
     ],
   },
   module: {
     rules: [
       {
-        test: /\.html$/i,
-        loader: "html-loader",
-      },
-      {
-        test: /\.png|\.css$/i,
+        test: /\.png$|\.css$|\.webmanifest$/i,
         type: "asset/resource",
         generator: {
-          filename: "static/[name].[hash][ext]",
+          filename: "static/[name].[contenthash][ext]",
         },
+      },
+      {
+        test: /\.html$/i,
+        loader: "html-loader",
       },
     ],
   },
   plugins: [
     new HtmlWebpackPlugin({
       template: "./index.html",
-      minify: false,
-    }),
-    new MiniCssExtractPlugin({
-      filename: "static/[name].[contenthash].css",
+      minify: {
+        collapseBooleanAttributes: true,
+        collapseWhitespace: true,
+        conservativeCollapse: false,
+        decodeEntities: true,
+        html5: true,
+        keepClosingSlash: true,
+        minifyCSS: { level: 2 },
+        minifyJS: true,
+        minifyURLs: false,
+        removeAttributeQuotes: true,
+        removeComments: true,
+        removeEmptyAttributes: false,
+        removeRedundantAttributes: true,
+        removeScriptTypeAttributes: true,
+        removeStyleLinkTypeAttributes: true,
+        sortAttributes: true,
+        sortClassName: true,
+        useShortDoctype: true,
+      },
     }),
   ],
 };
