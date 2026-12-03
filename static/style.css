@@ -573,7 +573,7 @@ h1 + ol, h2 + ol, h3 + ol, h4 + ol, h5 + ol, h6 + ol {
   }
 
   #defaultCanvas0 {
-    transform: scale(0.5) translate(0px, 180px);
+    transform: scale(0.4) translate(0px, 180px);
   }
 }
 
