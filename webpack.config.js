@@ -2,8 +2,7 @@ const path = require("path");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const HtmlMinimizerPlugin = require("html-minimizer-webpack-plugin");
-const ImageMinimizerPlugin = require("image-minimizer-webpack-plugin");
-const JsonMinimizerPlugin = require("json-minimizer-webpack-plugin");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const { optimize: optimizeSvg } = require("svgo");
 
@@ -18,7 +17,7 @@ module.exports = {
   },
   output: {
     path: path.resolve(__dirname, "dist"),
-    filename: "static/[name].js",
+    filename: "static/[name].[contenthash].js",
     clean: true,
   },
   optimization: {
@@ -78,58 +77,20 @@ module.exports = {
     ],
   },
   plugins: [
-    new CopyWebpackPlugin({
-      patterns: [
-        {
-          from: "index.html",
-          to: "index.html",
-          info: { minimized: false },
-          transform(content) {
-            return content
-              .toString()
-              .replace(
-                /<script src="static\/sketch\.js"><\/script>\s*<script src="static\/track-interactions\.js"><\/script>\s*<script src="static\/site\.js"><\/script>/,
-                '<script src="static/main.js"></script>',
-              )
-              .replace(/<svg[\s\S]*?<\/svg>/gi, (svg) => {
-                try {
-                  return optimizeSvg(svg, {
-                    multipass: true,
-                    plugins: [
-                      {
-                        name: "preset-default",
-                        params: {
-                          overrides: {
-                            cleanupIds: false,
-                            convertPathData: { floatPrecision: 3 },
-                            removeHiddenElems: false,
-                            removeUnknownsAndDefaults: false,
-                          },
-                        },
-                      },
-                    ],
-                  }).data;
-                } catch {
-                  return svg;
-                }
-              });
+    new HtmlWebpackPlugin({
+        template: "./index.html",
+        minify: true,
+      }),
+      new CopyWebpackPlugin({
+        patterns: [
+          {
+            from: "static",
+            to: "static",
+            globOptions: {
+              ignore: ["**/*.js"],
+            },
           },
-        },
-        {
-          from: "static",
-          to: "static",
-          info: { minimized: false },
-          globOptions: {
-            ignore: ["**/*.js"],
-          },
-          transform(content, absoluteFrom) {
-            if (absoluteFrom.endsWith(".webmanifest")) {
-              return JSON.stringify(JSON.parse(content.toString()));
-            }
-            return content;
-          },
-        },
-      ],
-    }),
+        ],
+      })
   ],
 };
