@@ -86,7 +86,7 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: "./index.html",
-      minify: true,
+      minify: false,
     }),
     new MiniCssExtractPlugin({
       filename: "static/[name].[contenthash].css",
