@@ -55,7 +55,7 @@ module.exports = {
       template: "./index.html",
       minify: {
         collapseBooleanAttributes: true,
-        collapseWhitespace: true,
+        collapseWhitespace: false,
         conservativeCollapse: false,
         decodeEntities: true,
         html5: true,
