@@ -17,6 +17,17 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production build (minify + gzip)
+        run: npm run build
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -28,6 +39,21 @@ jobs:
 
       - name: Sync `index.html` and `static/*` to S3
         run: |
-          aws s3 cp ./index.html s3://${{ secrets.AWS_S3_BUCKET }}/
-          aws s3 sync ./static/ s3://${{ secrets.AWS_S3_BUCKET }}/static/
-          aws s3 sync ./portfolio-visit-notify s3://${{ secrets.AWS_S3_BUCKET }}/portfolio-visit-notify/
+          BUCKET="${{ secrets.AWS_S3_BUCKET }}"
+          aws s3 cp ./dist/index.html.gz "s3://${BUCKET}/index.html" \
+            --content-encoding gzip \
+            --content-type "text/html; charset=utf-8"
+          aws s3 cp ./dist/static/main.js.gz "s3://${BUCKET}/static/main.js" \
+            --content-encoding gzip \
+            --content-type "application/javascript; charset=utf-8"
+          aws s3 cp ./dist/static/style.css.gz "s3://${BUCKET}/static/style.css" \
+            --content-encoding gzip \
+            --content-type "text/css; charset=utf-8"
+          aws s3 cp ./dist/static/site.webmanifest.gz "s3://${BUCKET}/static/site.webmanifest" \
+            --content-encoding gzip \
+            --content-type "application/manifest+json"
+          aws s3 sync ./dist/static/ "s3://${BUCKET}/static/" \
+            --exclude "*" \
+            --include "*.png" \
+            --include "*.ico"
+          aws s3 sync ./portfolio-visit-notify "s3://${BUCKET}/portfolio-visit-notify/"
