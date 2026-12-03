@@ -8,6 +8,7 @@
     "copy-webpack-plugin": "^13.0.1",
     "css-minimizer-webpack-plugin": "^7.0.4",
     "html-minimizer-webpack-plugin": "^5.0.3",
+    "html-webpack-plugin": "^5.6.8",
     "image-minimizer-webpack-plugin": "^4.1.4",
     "json-minimizer-webpack-plugin": "^5.0.1",
     "terser-webpack-plugin": "^5.3.14",

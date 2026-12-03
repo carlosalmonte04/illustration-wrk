@@ -84,3 +84,7 @@ function branch(h, xoff) {
     }
   }
 }
+
+window.setup = setup;
+window.draw = draw;
+window.mousePressed = mousePressed;
