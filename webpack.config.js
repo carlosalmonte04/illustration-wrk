@@ -78,8 +78,15 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.css$/,
-        use: [MiniCssExtractPlugin.loader, "css-loader"],
+        test: /\.html$/i,
+        loader: "html-loader",
+      },
+      {
+        test: /\.png|\.css$/i,
+        type: "asset/resource",
+        generator: {
+          filename: "static/[name].[hash][ext]",
+        },
       },
     ],
   },
