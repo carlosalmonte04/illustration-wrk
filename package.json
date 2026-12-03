@@ -1,0 +1,17 @@
+{
+  "name": "illustration-wrk",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode production && node scripts/gzip-dist.mjs"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^13.0.1",
+    "css-minimizer-webpack-plugin": "^7.0.4",
+    "html-minimizer-webpack-plugin": "^5.0.3",
+    "image-minimizer-webpack-plugin": "^4.1.4",
+    "json-minimizer-webpack-plugin": "^5.0.1",
+    "terser-webpack-plugin": "^5.3.14",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1"
+  }
+}
