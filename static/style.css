@@ -943,48 +943,6 @@ Style #2
   transition: opacity .1s linear
 }
 
-.p-head .p__object--1 {
-  width: 2.090909090909091em;
-  height: 1.6818181818181819em;
-  background-image: url(/static/img/object-1.svg)
-}
-
-.p-head .p__object--2 {
-  width: 4.636363636363637em;
-  height: 3.5454545454545454em;
-  background-image: url(/static/img/object-2.svg)
-}
-
-.p-head .p__object--3 {
-  width: 2.226909090909091em;
-  height: 1.7272727272727273em;
-  background-image: url(/static/img/object-3.svg)
-}
-
-.p-head .p__object--4 {
-  width: 1.3636363636363635em;
-  height: 3.522727272727273em;
-  background-image: url(/static/img/object-4.svg)
-}
-
-.p-head .p__object--5 {
-  width: 2.159090909090909em;
-  height: 2.4545454545454546em;
-  background-image: url(/static/img/object-5.svg)
-}
-
-.p-head .p__object--6 {
-  width: 2.090909090909091em;
-  height: 1.6363636363636365em;
-  background-image: url(/static/img/object-6.svg)
-}
-
-.p-head .p__object--7 {
-  width: 2.909090909090909em;
-  height: 2.909090909090909em;
-  background-image: url(/static/img/object-7.svg)
-}
-
 .p-head .p__object.is-hidden {
   opacity: 0
 }

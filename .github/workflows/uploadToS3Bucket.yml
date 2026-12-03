@@ -42,9 +42,8 @@ jobs:
           BUCKET="${{ secrets.AWS_S3_BUCKET }}"
 
           aws s3 cp \
-            ./dist/index.html.gz \
+            ./dist/index.html \
             "s3://${BUCKET}/index.html" \
-            --content-encoding gzip \
             --content-type "text/html; charset=utf-8" \
             --cache-control "public,max-age=60"
 

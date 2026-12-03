@@ -1,10 +1,9 @@
 const path = require("path");
-const CopyWebpackPlugin = require("copy-webpack-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const HtmlMinimizerPlugin = require("html-minimizer-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
-const { optimize: optimizeSvg } = require("svgo");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = {
   mode: "production",
@@ -73,24 +72,24 @@ module.exports = {
           sortClassName: true,
           useShortDoctype: true,
         },
-      })
+      }),
+    ],
+  },
+  module: {
+    rules: [
+      {
+        test: /\.css$/,
+        use: [MiniCssExtractPlugin.loader, "css-loader"],
+      },
     ],
   },
   plugins: [
     new HtmlWebpackPlugin({
-        template: "./index.html",
-        minify: true,
-      }),
-      new CopyWebpackPlugin({
-        patterns: [
-          {
-            from: "static",
-            to: "static",
-            globOptions: {
-              ignore: ["**/*.js"],
-            },
-          },
-        ],
-      })
+      template: "./index.html",
+      minify: true,
+    }),
+    new MiniCssExtractPlugin({
+      filename: "static/[name].[contenthash].css",
+    }),
   ],
 };

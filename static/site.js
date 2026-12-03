@@ -1,3 +1,5 @@
+import "./style.css";
+
 fetch(
   "https://elevjzu8u0.execute-api.us-east-1.amazonaws.com/production/track-visit",
 );
