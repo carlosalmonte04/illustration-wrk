@@ -7,13 +7,7 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = {
   mode: "production",
-  entry: {
-    main: [
-      "./static/sketch.js",
-      "./static/track-interactions.js",
-      "./static/site.js",
-    ],
-  },
+  entry: {},
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "static/[name].[contenthash].js",
@@ -38,7 +32,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.png$|\.css$|\.webmanifest$/i,
+        test: /\.js$|\.png$|\.css$|\.webmanifest$/i,
         type: "asset/resource",
         generator: {
           filename: "static/[name].[contenthash][ext]",
