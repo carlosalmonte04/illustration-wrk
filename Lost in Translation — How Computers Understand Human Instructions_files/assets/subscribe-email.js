@@ -139,7 +139,6 @@
     const wrapper = document.createElement("div");
     wrapper.className = "mt-4";
     wrapper.innerHTML = `
-      <p class="text-sm font-normal">Complete the Google reCAPTCHA check to continue.</p>
       <p id="captcha-question" class="mt-2 text-sm text-muted-foreground" data-captcha-question aria-live="polite"></p>
       <div class="mt-3" data-recaptcha-widget hidden></div>
     `;
