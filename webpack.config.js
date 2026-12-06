@@ -5,12 +5,34 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
+const htmlMinify = {
+  collapseBooleanAttributes: true,
+  collapseWhitespace: false,
+  conservativeCollapse: false,
+  decodeEntities: true,
+  html5: true,
+  keepClosingSlash: true,
+  minifyCSS: { level: 2 },
+  minifyJS: true,
+  minifyURLs: false,
+  removeAttributeQuotes: true,
+  removeComments: true,
+  removeEmptyAttributes: false,
+  removeRedundantAttributes: true,
+  removeScriptTypeAttributes: true,
+  removeStyleLinkTypeAttributes: true,
+  sortAttributes: true,
+  sortClassName: true,
+  useShortDoctype: true,
+};
+
 module.exports = {
   mode: "production",
   entry: {},
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "static/[name].[contenthash].js",
+    publicPath: "/",
     clean: true,
   },
   optimization: {
@@ -32,7 +54,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.js$|\.png$|\.css$|\.webmanifest$/i,
+        test: /\.(?:js|png|jpe?g|webp|css|webmanifest)$/i,
         type: "asset/resource",
         generator: {
           filename: "static/[name].[contenthash][ext]",
@@ -47,26 +69,15 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: "./index.html",
-      minify: {
-        collapseBooleanAttributes: true,
-        collapseWhitespace: false,
-        conservativeCollapse: false,
-        decodeEntities: true,
-        html5: true,
-        keepClosingSlash: true,
-        minifyCSS: { level: 2 },
-        minifyJS: true,
-        minifyURLs: false,
-        removeAttributeQuotes: true,
-        removeComments: true,
-        removeEmptyAttributes: false,
-        removeRedundantAttributes: true,
-        removeScriptTypeAttributes: true,
-        removeStyleLinkTypeAttributes: true,
-        sortAttributes: true,
-        sortClassName: true,
-        useShortDoctype: true,
-      },
+      minify: htmlMinify,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.resolve(
+        __dirname,
+        "Lost in Translation — How Computers Understand Human Instructions_files/index.html",
+      ),
+      filename: "lost-in-translation/index.html",
+      minify: htmlMinify,
     }),
   ],
 };

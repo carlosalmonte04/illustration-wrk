@@ -1,0 +1,315 @@
+import { randomBytes } from "node:crypto";
+import { readFileSync } from "node:fs";
+import {
+  GetSecretValueCommand,
+  SecretsManagerClient,
+} from "@aws-sdk/client-secrets-manager";
+import {
+  CreateContactCommand,
+  SESv2Client,
+  SendEmailCommand,
+} from "@aws-sdk/client-sesv2";
+
+const ses = new SESv2Client({});
+const secretsManager = new SecretsManagerClient({});
+const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const logoImage = readFileSync(new URL("./google_square_clean_1200x1200.jpg", import.meta.url));
+const allowedRecaptchaHostnames = new Set([
+  "carlos-almonte.com",
+  "www.carlos-almonte.com",
+  "booklostintranslation.com",
+  "www.booklostintranslation.com",
+  "localhost",
+  "127.0.0.1",
+]);
+
+function wrapBase64(value) {
+  return value.match(/.{1,76}/g).join("\r\n");
+}
+
+export function normalizeEmail(value) {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  const email = value.trim().toLowerCase();
+  return email.length <= 255 && emailPattern.test(email) ? email : null;
+}
+
+export function isRecaptchaAssessmentValid(assessment) {
+  const tokenProperties = assessment?.tokenProperties;
+  const hostname = typeof tokenProperties?.hostname === "string"
+    ? tokenProperties.hostname.toLowerCase()
+    : "";
+  return tokenProperties?.valid === true && allowedRecaptchaHostnames.has(hostname);
+}
+
+export function isInvalidRecaptchaAssessmentResponse(statusCode, assessment) {
+  const errorMessage = assessment?.error?.message;
+  return statusCode === 400 &&
+    assessment?.error?.status === "INVALID_ARGUMENT" &&
+    typeof errorMessage === "string" &&
+    /\btoken\b/i.test(errorMessage);
+}
+
+export function parseRecaptchaApiKeySecret(secretString) {
+  let secret;
+  try {
+    secret = JSON.parse(secretString);
+  } catch {
+    throw new Error("The reCAPTCHA API key secret must contain a JSON object");
+  }
+
+  const apiKey = secret?.LOST_IN_TRANSLATION_CAPTCHA_KEY;
+  if (typeof apiKey !== "string" || !apiKey.trim()) {
+    throw new Error("The reCAPTCHA API key secret is missing LOST_IN_TRANSLATION_CAPTCHA_KEY");
+  }
+
+  return apiKey.trim();
+}
+
+async function getRecaptchaApiKey() {
+  const secretArn = process.env.RECAPTCHA_API_KEY_SECRET_ARN;
+  if (!secretArn) {
+    throw new Error("RECAPTCHA_API_KEY_SECRET_ARN is not configured");
+  }
+
+  const secret = await secretsManager.send(new GetSecretValueCommand({ SecretId: secretArn }));
+  if (typeof secret.SecretString !== "string" || !secret.SecretString.trim()) {
+    throw new Error("The reCAPTCHA API key secret is empty");
+  }
+
+  return parseRecaptchaApiKeySecret(secret.SecretString);
+}
+
+async function verifyRecaptchaToken(token, userAgent) {
+  const projectId = process.env.RECAPTCHA_PROJECT_ID;
+  const siteKey = process.env.RECAPTCHA_SITE_KEY;
+  if (!projectId || !siteKey) {
+    throw new Error("Google reCAPTCHA project settings are not configured");
+  }
+
+  const apiKey = await getRecaptchaApiKey();
+  const url = new URL(
+    `https://recaptchaenterprise.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/assessments`,
+  );
+  url.searchParams.set("key", apiKey);
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      event: {
+        token,
+        siteKey,
+        userAgent: typeof userAgent === "string" ? userAgent : undefined,
+      },
+    }),
+  });
+  const assessment = await response.json();
+  if (!response.ok) {
+    const errorMessage = assessment?.error?.message;
+    console.error("Google reCAPTCHA assessment request failed.", {
+      statusCode: response.status,
+      errorStatus: assessment?.error?.status,
+      errorMessage: typeof errorMessage === "string" ? errorMessage.slice(0, 200) : undefined,
+    });
+    if (isInvalidRecaptchaAssessmentResponse(response.status, assessment)) {
+      return false;
+    }
+    throw new Error("Google reCAPTCHA assessment request failed");
+  }
+
+  const valid = isRecaptchaAssessmentValid(assessment);
+  if (!valid) {
+    const tokenProperties = assessment?.tokenProperties;
+    console.warn("Google reCAPTCHA rejected the assessment.", {
+      invalidReason: tokenProperties?.invalidReason,
+      hostname: typeof tokenProperties?.hostname === "string"
+        ? tokenProperties.hostname.slice(0, 253)
+        : undefined,
+    });
+  }
+  return valid;
+}
+
+export function buildConfirmationEmail(fromAddress, toAddress) {
+  const relatedBoundary = `----=_LostTranslation_${randomBytes(12).toString("hex")}`;
+  const alternativeBoundary = `----=_LostTranslationAlternative_${randomBytes(12).toString("hex")}`;
+  const unsubscribeUrl = "{{amazonSESUnsubscribeUrl}}";
+  const text = [
+    "Thank you for subscribing!",
+    "We'll send you occasional updates about Lost in Translation.",
+    `To stop receiving emails, unsubscribe here: ${unsubscribeUrl}`,
+  ].join("\n\n");
+  const html = `<!doctype html>
+<html lang="en">
+  <body style="margin:0;background:#f7f7f5;font-family:Arial,sans-serif;color:#252525">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 12px">
+      <tr><td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#fff">
+          <tr><td align="center" style="padding:32px 24px 16px">
+            <img src="cid:book-logo" width="120" height="120" alt="Lost in Translation logo" style="display:block;width:120px;height:120px;object-fit:contain;margin:0 auto">
+          </td></tr>
+          <tr><td align="center" style="padding:8px 24px 32px">
+            <h1 style="font-size:22px;font-weight:400;margin:0 0 16px">Thank you for subscribing!</h1>
+            <p style="font-size:16px;line-height:1.6;margin:0 0 24px">We'll send you occasional updates about Lost in Translation.</p>
+            <p style="font-size:13px;color:#68756b;margin:0">To stop receiving emails, <a href="${unsubscribeUrl}" style="color:#587963">unsubscribe here</a>.</p>
+          </td></tr>
+        </table>
+      </td></tr>
+    </table>
+  </body>
+</html>`;
+  const raw = [
+    `From: ${fromAddress}`,
+    `To: ${toAddress}`,
+    "Subject: Thank you for subscribing!",
+    "MIME-Version: 1.0",
+    `Content-Type: multipart/related; type="text/html"; boundary="${relatedBoundary}"`,
+    "",
+    `--${relatedBoundary}`,
+    `Content-Type: multipart/alternative; boundary="${alternativeBoundary}"`,
+    "",
+    `--${alternativeBoundary}`,
+    "Content-Type: text/plain; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    wrapBase64(Buffer.from(text, "utf8").toString("base64")),
+    `--${alternativeBoundary}`,
+    "Content-Type: text/html; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    wrapBase64(Buffer.from(html, "utf8").toString("base64")),
+    `--${alternativeBoundary}--`,
+    `--${relatedBoundary}`,
+    'Content-Type: image/jpeg; name="google_square_clean_1200x1200.jpg"',
+    "Content-Transfer-Encoding: base64",
+    "Content-ID: <book-logo>",
+    'Content-Disposition: inline; filename="google_square_clean_1200x1200.jpg"',
+    "",
+    wrapBase64(logoImage.toString("base64")),
+    `--${relatedBoundary}--`,
+  ].join("\r\n");
+
+  return Buffer.from(raw, "utf8");
+}
+
+function response(statusCode, body) {
+  return {
+    statusCode,
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  };
+}
+
+function parseBody(event) {
+  if (typeof event.body !== "string") {
+    return event.body ?? event;
+  }
+  const body = event.isBase64Encoded
+    ? Buffer.from(event.body, "base64").toString("utf8")
+    : event.body;
+  return JSON.parse(body);
+}
+
+export async function handler(event) {
+  let body;
+  try {
+    body = parseBody(event);
+  } catch {
+    return response(400, { message: "Invalid request body." });
+  }
+
+  const email = normalizeEmail(body?.email);
+  if (!email) {
+    return response(400, { message: "Please enter a valid email address." });
+  }
+
+  if (body.action !== "subscribe") {
+    return response(400, { message: "Invalid signup action." });
+  }
+
+  if (
+    typeof body.recaptchaToken !== "string" ||
+    !body.recaptchaToken ||
+    body.recaptchaToken.length > 8192
+  ) {
+    return response(400, { message: "Please complete the Google reCAPTCHA check." });
+  }
+
+  const contactListName = process.env.SES_CONTACT_LIST;
+  const fromAddress = process.env.SES_FROM_EMAIL;
+  const adminAddress = process.env.SES_ADMIN_EMAIL;
+  if (!contactListName || !fromAddress || !adminAddress) {
+    console.error("Signup email settings are not configured.");
+    return response(503, { message: "Signup is temporarily unavailable." });
+  }
+
+  let captchaValid;
+  try {
+    captchaValid = await verifyRecaptchaToken(
+      body.recaptchaToken,
+      event.headers?.["user-agent"] ?? event.headers?.["User-Agent"],
+    );
+  } catch (error) {
+    console.error("Google reCAPTCHA verification is unavailable.", {
+      errorName: error?.name,
+    });
+    return response(503, { message: "Google reCAPTCHA is temporarily unavailable. Please try again." });
+  }
+  if (!captchaValid) {
+    return response(400, { message: "Google could not verify the CAPTCHA. Please try again." });
+  }
+
+  try {
+    await ses.send(new CreateContactCommand({
+      ContactListName: contactListName,
+      EmailAddress: email,
+      UnsubscribeAll: false,
+    }));
+  } catch (error) {
+    if (error?.name === "AlreadyExistsException") {
+      return response(200, { message: "You have successfully subscribed." });
+    }
+    console.error("SES could not add the signup contact.", {
+      errorName: error?.name,
+      statusCode: error?.$metadata?.httpStatusCode,
+    });
+    return response(503, { message: "We couldn't complete your signup. Please try again later." });
+  }
+
+  const emailResults = await Promise.allSettled([
+    ses.send(new SendEmailCommand({
+      FromEmailAddress: fromAddress,
+      Destination: { ToAddresses: [email] },
+      Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email) } },
+      ListManagementOptions: { ContactListName: contactListName },
+    })),
+    ses.send(new SendEmailCommand({
+        FromEmailAddress: fromAddress,
+        Destination: { ToAddresses: [adminAddress] },
+        Content: {
+          Simple: {
+            Subject: { Data: "New Lost in Translation signup" },
+            Body: { Text: { Data: `New launch-list signup: ${email}` } },
+          },
+        },
+      })),
+  ]);
+  const failures = emailResults
+    .filter((result) => result.status === "rejected")
+    .map((result) => result.reason);
+  if (failures.length > 0) {
+    console.error("Signup email delivery was incomplete.", {
+      errorNames: failures.map((error) => error?.name),
+      statusCodes: failures.map((error) => error?.$metadata?.httpStatusCode),
+    });
+    return response(202, {
+      message: "You have successfully subscribed.",
+      warning: "Your signup is saved, but one or more emails could not be sent yet.",
+    });
+  }
+
+  return response(200, { message: "You have successfully subscribed." });
+}

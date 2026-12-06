@@ -25,6 +25,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test signup Lambda
+        run: |
+          npm ci --prefix lost-in-translation-subscribe-email
+          npm test --prefix lost-in-translation-subscribe-email
+
       - name: Production build
         run: npm run build
 
@@ -44,6 +49,23 @@ jobs:
           aws s3 cp \
             ./dist/index.html \
             "s3://${BUCKET}/index.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public,max-age=60"
+
+      - name: Upload Lost in Translation page
+        run: |
+          BUCKET="${{ secrets.AWS_S3_BUCKET }}"
+          PAGE="./dist/lost-in-translation/index.html"
+
+          aws s3 cp \
+            "${PAGE}" \
+            "s3://${BUCKET}/lost-in-translation" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public,max-age=60"
+
+          aws s3 cp \
+            "${PAGE}" \
+            "s3://${BUCKET}/lost-in-translation/index.html" \
             --content-type "text/html; charset=utf-8" \
             --cache-control "public,max-age=60"
 
