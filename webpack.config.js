@@ -54,7 +54,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.(?:js|png|jpe?g|webp|css|webmanifest)$/i,
+        test: /\.(?:js|png|jpe?g|webp|ico|css|webmanifest)$/i,
         type: "asset/resource",
         generator: {
           filename: "static/[name].[contenthash][ext]",
