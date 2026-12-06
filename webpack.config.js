@@ -1,4 +1,5 @@
 const path = require("path");
+const CopyWebpackPlugin = require("copy-webpack-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const HtmlMinimizerPlugin = require("html-minimizer-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
@@ -78,6 +79,24 @@ module.exports = {
       ),
       filename: "lost-in-translation/index.html",
       minify: htmlMinify,
+    }),
+    new CopyWebpackPlugin({
+      patterns: [
+        {
+          from: path.resolve(
+            __dirname,
+            "Lost in Translation — How Computers Understand Human Instructions_files/images/android-chrome-192x192.png",
+          ),
+          to: "static/lost-in-translation/android-chrome-192x192.png",
+        },
+        {
+          from: path.resolve(
+            __dirname,
+            "Lost in Translation — How Computers Understand Human Instructions_files/images/android-chrome-512x512.png",
+          ),
+          to: "static/lost-in-translation/android-chrome-512x512.png",
+        },
+      ],
     }),
   ],
 };
