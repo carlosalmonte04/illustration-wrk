@@ -1,0 +1,16 @@
+:root,
+.dark {
+  color-scheme: light;
+  --background: #a8d0e6;
+  --foreground: #102a3a;
+  --muted-foreground: #334c5c;
+  --destructive: #8b1e2d;
+  --border: #526775;
+  --input: #526775;
+  --ring: #405a6b;
+}
+
+input::placeholder {
+  color: #334c5c;
+  opacity: 1;
+}
