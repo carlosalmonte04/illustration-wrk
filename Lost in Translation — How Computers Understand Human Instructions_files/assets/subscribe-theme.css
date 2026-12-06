@@ -2,8 +2,8 @@
 .dark {
   color-scheme: light;
   --background: #a8d0e6;
-  --foreground: #102a3a;
-  --muted-foreground: #334c5c;
+  --foreground: #403e3e;
+  --muted-foreground: #403e3e;
   --destructive: #8b1e2d;
   --border: #526775;
   --input: #526775;
@@ -11,6 +11,6 @@
 }
 
 input::placeholder {
-  color: #334c5c;
+  color: #403e3e;
   opacity: 1;
 }
