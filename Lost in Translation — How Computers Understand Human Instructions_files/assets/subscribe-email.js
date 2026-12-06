@@ -11,7 +11,7 @@
     const status = form.querySelector('[role="status"]');
     status.textContent = message;
     status.classList.toggle("text-destructive", isError);
-    status.style.color = isError || !message ? "" : isWarning ? "#8a6f3d" : "#63826d";
+    status.style.color = isError || !message ? "" : isWarning ? "#684a1f" : "#31563b";
   }
 
   function validEmail(value) {
