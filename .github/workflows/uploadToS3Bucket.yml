@@ -69,6 +69,15 @@ jobs:
             --content-type "text/html; charset=utf-8" \
             --cache-control "public,max-age=60"
 
+          # S3 REST origins do not resolve directory index documents for nested paths.
+          aws s3api put-object \
+            --bucket "${BUCKET}" \
+            --key "lost-in-translation/" \
+            --body "${PAGE}" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public,max-age=60" \
+            >/dev/null
+
       - name: Sync static assets
         run: |
           BUCKET="${{ secrets.AWS_S3_BUCKET }}"
