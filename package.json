@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "build": "webpack --mode production",
-    "preview": "npm run build && python3 -m http.server 8000 --directory dist"
+    "preview": "npm run build && python3 -m http.server 8000 --directory dist",
+    "dev": "webpack serve --mode development"
   },
   "devDependencies": {
     "copy-webpack-plugin": "^13.0.1",
@@ -17,6 +18,7 @@
     "mini-css-extract-plugin": "^2.10.2",
     "terser-webpack-plugin": "^5.3.14",
     "webpack": "^5.97.1",
-    "webpack-cli": "^6.0.1"
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^6.2.0"
   }
 }

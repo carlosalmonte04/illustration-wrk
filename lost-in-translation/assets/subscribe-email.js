@@ -165,14 +165,11 @@
 
       if (!email) {
         state.widgetContainer.hidden = true;
-        state.question.textContent = "Enter a valid email address to load Google reCAPTCHA.";
         return;
       }
 
       if (email && submittedEmails.has(email)) {
         state.widgetContainer.hidden = true;
-        state.question.textContent = "This email was already submitted during this session.";
-        setStatus(form, "This email has already been submitted during this session.");
         return;
       }
 
@@ -184,7 +181,6 @@
       }
     });
 
-    state.question.textContent = "Enter a valid email address to load Google reCAPTCHA.";
     const initialEmail = validEmail(emailInput.value);
     if (initialEmail && !submittedEmails.has(initialEmail)) {
       state.widgetContainer.hidden = false;
