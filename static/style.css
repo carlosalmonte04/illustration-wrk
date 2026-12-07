@@ -127,6 +127,7 @@ h1 + ol, h2 + ol, h3 + ol, h4 + ol, h5 + ol, h6 + ol {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: 4px;
 }
 
 .lost-in-translation-link:hover {
