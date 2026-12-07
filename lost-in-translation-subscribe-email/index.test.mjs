@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   buildConfirmationEmail,
+  buildUnsubscribeUrl,
+  hashUnsubscribeToken,
   handler,
   isInvalidRecaptchaAssessmentResponse,
   isRecaptchaAssessmentValid,
@@ -13,6 +15,27 @@ test("normalizes valid email addresses and rejects invalid input", () => {
   assert.equal(normalizeEmail("  Reader@Example.com "), "reader@example.com");
   assert.equal(normalizeEmail("not-an-email"), null);
   assert.equal(normalizeEmail("x".repeat(256) + "@example.com"), null);
+});
+
+test("builds an unsubscribe URL and hashes its token for SES contact storage", () => {
+  const token = "test-token";
+  const url = new URL(buildUnsubscribeUrl(
+    "reader+tag@example.com",
+    token,
+    "https://api.example.com/unsubscribe-email",
+  ));
+
+  assert.equal(url.pathname, "/unsubscribe-email");
+  assert.equal(url.searchParams.get("email"), "reader+tag@example.com");
+  assert.equal(url.searchParams.get("token"), token);
+  assert.equal(
+    hashUnsubscribeToken(token),
+    "4c5dc9b7708905f77f5e5d16316b5dfb425e68cb326dcd55a860e90a7707031e",
+  );
+  assert.throws(
+    () => buildUnsubscribeUrl("reader@example.com", token, "http://api.example.com/unsubscribe-email"),
+    /HTTPS/,
+  );
 });
 
 test("reCAPTCHA assessments require a valid token from an allowed hostname", () => {
@@ -89,8 +112,13 @@ test("the legacy custom CAPTCHA challenge action is rejected", async () => {
  assert.equal(JSON.parse(result.body).message, "Invalid signup action.");
 });
 
-test("confirmation email embeds the logo and SES unsubscribe link", () => {
-  const message = buildConfirmationEmail("sender@example.com", "reader@example.com").toString("utf8");
+test("confirmation email embeds the logo and custom unsubscribe link", () => {
+  const unsubscribeUrl = "https://api.example.com/unsubscribe-email?email=reader%40example.com&token=token";
+  const message = buildConfirmationEmail(
+    "sender@example.com",
+    "reader@example.com",
+    unsubscribeUrl,
+  ).toString("utf8");
   const encodedHtml = message.match(
     /Content-Type: text\/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n([A-Za-z0-9+/=\r\n]+)\r\n------=_LostTranslationAlternative_/,
   )?.[1];
@@ -100,5 +128,5 @@ test("confirmation email embeds the logo and SES unsubscribe link", () => {
   assert.match(message, /To: reader@example\.com/);
   assert.match(html, /src="cid:book-logo"/);
   assert.match(message, /Content-ID: <book-logo>/);
-  assert.match(html, /\{\{amazonSESUnsubscribeUrl\}\}/);
+  assert.match(html, /href="https:\/\/api\.example\.com\/unsubscribe-email\?email=reader%40example\.com&amp;token=token"/);
 });

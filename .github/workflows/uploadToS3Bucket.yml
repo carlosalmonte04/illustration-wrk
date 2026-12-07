@@ -30,6 +30,11 @@ jobs:
           npm ci --prefix lost-in-translation-subscribe-email
           npm test --prefix lost-in-translation-subscribe-email
 
+      - name: Test unsubscribe Lambda
+        run: |
+          npm ci --prefix lost-in-translation-unsubscribe-email
+          npm test --prefix lost-in-translation-unsubscribe-email
+
       - name: Production build
         run: npm run build
 
