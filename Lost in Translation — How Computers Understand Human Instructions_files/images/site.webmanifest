@@ -5,8 +5,8 @@
   "start_url": "/lost-in-translation/",
   "scope": "/lost-in-translation/",
   "display": "standalone",
-  "background_color": "#c0dcec",
-  "theme_color": "#c0dcec",
+  "background_color": "#fff",
+  "theme_color": "#fff",
   "icons": [
     {
       "src": "/static/lost-in-translation/android-chrome-192x192.png",

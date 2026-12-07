@@ -1,7 +1,7 @@
 :root,
 .dark {
   color-scheme: light;
-  --background: #c0dcec;
+  --background: #fff;
   --foreground: #403e3e;
   --muted-foreground: #403e3e;
   --destructive: #8b1e2d;
