@@ -96,6 +96,20 @@ module.exports = {
           ),
           to: "static/lost-in-translation/android-chrome-512x512.png",
         },
+        {
+          from: path.resolve(
+            __dirname,
+            "Lost in Translation — How Computers Understand Human Instructions_files/images/line-background.webp",
+          ),
+          to: "lost-in-translation/images/line-background.webp",
+        },
+        {
+          from: path.resolve(
+            __dirname,
+            "Lost in Translation — How Computers Understand Human Instructions_files/images/logo-trace.json",
+          ),
+          to: "lost-in-translation/images/logo-trace.json",
+        },
       ],
     }),
   ],
