@@ -6,8 +6,10 @@ import {
 } from "@aws-sdk/client-secrets-manager";
 import {
   CreateContactCommand,
+  GetContactCommand,
   SESv2Client,
   SendEmailCommand,
+  UpdateContactCommand,
 } from "@aws-sdk/client-sesv2";
 
 const ses = new SESv2Client({});
@@ -232,94 +234,181 @@ function parseBody(event) {
   return JSON.parse(body);
 }
 
-export async function handler(event) {
-  let body;
-  try {
-    body = parseBody(event);
-  } catch {
-    return response(400, { message: "Invalid request body." });
+function parseContactAttributes(attributesData) {
+  if (typeof attributesData !== "string" || !attributesData.trim()) {
+    return {};
   }
 
-  const email = normalizeEmail(body?.email);
-  if (!email) {
-    return response(400, { message: "Please enter a valid email address." });
+  const attributes = JSON.parse(attributesData);
+  if (!attributes || typeof attributes !== "object" || Array.isArray(attributes)) {
+    throw new Error("SES contact attributes must be a JSON object");
   }
+  return attributes;
+}
 
-  if (body.action !== "subscribe") {
-    return response(400, { message: "Invalid signup action." });
-  }
-
-  if (
-    typeof body.recaptchaToken !== "string" ||
-    !body.recaptchaToken ||
-    body.recaptchaToken.length > 8192
-  ) {
-    return response(400, { message: "Please complete the Google reCAPTCHA check." });
-  }
-
-  const contactListName = process.env.SES_CONTACT_LIST;
-  const fromAddress = process.env.SES_FROM_EMAIL;
-  const adminAddress = process.env.SES_ADMIN_EMAIL;
-  if (!contactListName || !fromAddress || !adminAddress) {
-    console.error("Signup email settings are not configured.");
-    return response(503, { message: "Signup is temporarily unavailable." });
-  }
-
-  const unsubscribeToken = randomBytes(32).toString("base64url");
-  let unsubscribeUrl;
-  try {
-    unsubscribeUrl = buildUnsubscribeUrl(email, unsubscribeToken);
-  } catch (error) {
-    console.error("The unsubscribe endpoint is not configured correctly.", {
-      errorName: error?.name,
-    });
-    return response(503, { message: "Signup is temporarily unavailable." });
-  }
-
-  let captchaValid;
-  try {
-    captchaValid = await verifyRecaptchaToken(
-      body.recaptchaToken,
-      event.headers?.["user-agent"] ?? event.headers?.["User-Agent"],
-    );
-  } catch (error) {
-    console.error("Google reCAPTCHA verification is unavailable.", {
-      errorName: error?.name,
-    });
-    return response(503, { message: "Google reCAPTCHA is temporarily unavailable. Please try again." });
-  }
-  if (!captchaValid) {
-    return response(400, { message: "Google could not verify the CAPTCHA. Please try again." });
-  }
-
-  try {
-    await ses.send(new CreateContactCommand({
-      ContactListName: contactListName,
-      EmailAddress: email,
-      UnsubscribeAll: false,
-      AttributesData: JSON.stringify({
-        unsubscribeTokenHash: hashUnsubscribeToken(unsubscribeToken),
-      }),
-    }));
-  } catch (error) {
-    if (error?.name === "AlreadyExistsException") {
-      return response(200, { message: "You have successfully subscribed." });
+function getUnsubscribeTokenHashes(attributes) {
+  let savedHashes = attributes.unsubscribeTokenHashes;
+  if (typeof savedHashes === "string") {
+    try {
+      savedHashes = JSON.parse(savedHashes);
+    } catch {
+      savedHashes = [];
     }
-    console.error("SES could not add the signup contact.", {
-      errorName: error?.name,
-      statusCode: error?.$metadata?.httpStatusCode,
-    });
-    return response(503, { message: "We couldn't complete your signup. Please try again later." });
   }
+  const hashes = [
+    attributes.unsubscribeTokenHash,
+    ...(Array.isArray(savedHashes) ? savedHashes : []),
+  ];
+  return [...new Set(hashes.filter(
+    (hash) => typeof hash === "string" && /^[a-f\d]{64}$/i.test(hash),
+  ))];
+}
 
-  const emailResults = await Promise.allSettled([
-    ses.send(new SendEmailCommand({
-      FromEmailAddress: fromAddress,
-      Destination: { ToAddresses: [email] },
-      Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email, unsubscribeUrl) } },
-      ListManagementOptions: { ContactListName: contactListName },
-    })),
-    ses.send(new SendEmailCommand({
+export function createSignupHandler({
+  sesClient = ses,
+  verifyRecaptcha = verifyRecaptchaToken,
+  contactListName = process.env.SES_CONTACT_LIST,
+  fromAddress = process.env.SES_FROM_EMAIL,
+  adminAddress = process.env.SES_ADMIN_EMAIL,
+} = {}) {
+  return async function handler(event) {
+    let body;
+    try {
+      body = parseBody(event);
+    } catch {
+      return response(400, { message: "Invalid request body." });
+    }
+
+    const email = normalizeEmail(body?.email);
+    if (!email) {
+      return response(400, { message: "Please enter a valid email address." });
+    }
+
+    if (body.action !== "subscribe") {
+      return response(400, { message: "Invalid signup action." });
+    }
+
+    if (
+      typeof body.recaptchaToken !== "string" ||
+      !body.recaptchaToken ||
+      body.recaptchaToken.length > 8192
+    ) {
+      return response(400, { message: "Please complete the Google reCAPTCHA check." });
+    }
+
+    if (!contactListName || !fromAddress || !adminAddress) {
+      console.error("Signup email settings are not configured.");
+      return response(503, { message: "Signup is temporarily unavailable." });
+    }
+
+    const unsubscribeToken = randomBytes(32).toString("base64url");
+    const unsubscribeTokenHash = hashUnsubscribeToken(unsubscribeToken);
+    let unsubscribeUrl;
+    try {
+      unsubscribeUrl = buildUnsubscribeUrl(email, unsubscribeToken);
+    } catch (error) {
+      console.error("The unsubscribe endpoint is not configured correctly.", {
+        errorName: error?.name,
+      });
+      return response(503, { message: "Signup is temporarily unavailable." });
+    }
+
+    let captchaValid;
+    try {
+      captchaValid = await verifyRecaptcha(
+        body.recaptchaToken,
+        event.headers?.["user-agent"] ?? event.headers?.["User-Agent"],
+      );
+    } catch (error) {
+      console.error("Google reCAPTCHA verification is unavailable.", {
+        errorName: error?.name,
+      });
+      return response(503, { message: "Google reCAPTCHA is temporarily unavailable. Please try again." });
+    }
+    if (!captchaValid) {
+      return response(400, { message: "Google could not verify the CAPTCHA. Please try again." });
+    }
+
+    let sendAdminNotification = true;
+    let contactAttributes = {
+      unsubscribeTokenHash,
+      unsubscribeTokenHashes: JSON.stringify([unsubscribeTokenHash]),
+      welcomeEmailSent: "false",
+    };
+    try {
+      await sesClient.send(new CreateContactCommand({
+        ContactListName: contactListName,
+        EmailAddress: email,
+        UnsubscribeAll: false,
+        AttributesData: JSON.stringify(contactAttributes),
+      }));
+    } catch (error) {
+      if (error?.name !== "AlreadyExistsException") {
+        console.error("SES could not add the signup contact.", {
+          errorName: error?.name,
+          statusCode: error?.$metadata?.httpStatusCode,
+        });
+        return response(503, { message: "We couldn't complete your signup. Please try again later." });
+      }
+
+      let existingContact;
+      try {
+        existingContact = await sesClient.send(new GetContactCommand({
+          ContactListName: contactListName,
+          EmailAddress: email,
+        }));
+        contactAttributes = parseContactAttributes(existingContact.AttributesData);
+      } catch (lookupError) {
+        console.error("SES could not check the existing signup contact.", {
+          errorName: lookupError?.name,
+          statusCode: lookupError?.$metadata?.httpStatusCode,
+        });
+        return response(503, { message: "We couldn't complete your signup. Please try again later." });
+      }
+
+      const welcomeEmailSent = contactAttributes.welcomeEmailSent === true ||
+        contactAttributes.welcomeEmailSent === "true";
+      if (welcomeEmailSent && existingContact.UnsubscribeAll !== true) {
+        return response(200, { message: "You have successfully subscribed." });
+      }
+
+      sendAdminNotification = existingContact.UnsubscribeAll === true;
+      const unsubscribeTokenHashes = [
+        ...getUnsubscribeTokenHashes(contactAttributes),
+        unsubscribeTokenHash,
+      ].slice(-10);
+      contactAttributes = {
+        ...contactAttributes,
+        unsubscribeTokenHash,
+        unsubscribeTokenHashes: JSON.stringify(unsubscribeTokenHashes),
+        welcomeEmailSent: "false",
+      };
+      try {
+        await sesClient.send(new UpdateContactCommand({
+          ContactListName: contactListName,
+          EmailAddress: email,
+          UnsubscribeAll: false,
+          AttributesData: JSON.stringify(contactAttributes),
+        }));
+      } catch (updateError) {
+        console.error("SES could not prepare the existing signup contact for email delivery.", {
+          errorName: updateError?.name,
+          statusCode: updateError?.$metadata?.httpStatusCode,
+        });
+        return response(503, { message: "We couldn't complete your signup. Please try again later." });
+      }
+    }
+
+    const emailRequests = [
+      sesClient.send(new SendEmailCommand({
+        FromEmailAddress: fromAddress,
+        Destination: { ToAddresses: [email] },
+        Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email, unsubscribeUrl) } },
+        ListManagementOptions: { ContactListName: contactListName },
+      })),
+    ];
+    if (sendAdminNotification) {
+      emailRequests.push(sesClient.send(new SendEmailCommand({
         FromEmailAddress: fromAddress,
         Destination: { ToAddresses: [adminAddress] },
         Content: {
@@ -328,21 +417,49 @@ export async function handler(event) {
             Body: { Text: { Data: `New launch-list signup: ${email}` } },
           },
         },
-      })),
-  ]);
-  const failures = emailResults
-    .filter((result) => result.status === "rejected")
-    .map((result) => result.reason);
-  if (failures.length > 0) {
-    console.error("Signup email delivery was incomplete.", {
-      errorNames: failures.map((error) => error?.name),
-      statusCodes: failures.map((error) => error?.$metadata?.httpStatusCode),
-    });
-    return response(202, {
-      message: "You have successfully subscribed.",
-      warning: "Your signup is saved, but one or more emails could not be sent yet.",
-    });
-  }
+      })));
+    }
+    const emailResults = await Promise.allSettled(emailRequests);
+    const readerEmailResult = emailResults[0];
+    let contactUpdateError;
+    if (readerEmailResult.status === "fulfilled") {
+      try {
+        await sesClient.send(new UpdateContactCommand({
+          ContactListName: contactListName,
+          EmailAddress: email,
+          AttributesData: JSON.stringify({
+            ...contactAttributes,
+            welcomeEmailSent: "true",
+          }),
+        }));
+      } catch (error) {
+        contactUpdateError = error;
+        console.error("SES could not record the welcome email delivery status.", {
+          errorName: error?.name,
+          statusCode: error?.$metadata?.httpStatusCode,
+        });
+      }
+    }
 
-  return response(200, { message: "You have successfully subscribed." });
+    const failures = emailResults
+      .filter((result) => result.status === "rejected")
+      .map((result) => result.reason);
+    if (contactUpdateError) {
+      failures.push(contactUpdateError);
+    }
+    if (failures.length > 0) {
+      console.error("Signup email delivery was incomplete.", {
+        errorNames: failures.map((error) => error?.name),
+        statusCodes: failures.map((error) => error?.$metadata?.httpStatusCode),
+      });
+      return response(202, {
+        message: "You have successfully subscribed.",
+        warning: "Your signup is saved, but one or more emails could not be sent yet.",
+      });
+    }
+
+    return response(200, { message: "You have successfully subscribed." });
+  };
 }
+
+export const handler = createSignupHandler();

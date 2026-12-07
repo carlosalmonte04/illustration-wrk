@@ -30,6 +30,17 @@ test("validates only the stored token hash", () => {
   assert.equal(isUnsubscribeTokenValid(token, "not-json"), false);
 });
 
+test("keeps older unsubscribe tokens valid after a welcome-email retry", () => {
+  const previousToken = "B".repeat(43);
+  const attributesData = JSON.stringify({
+    unsubscribeTokenHashes: JSON.stringify([
+      createHash("sha256").update(previousToken).digest("hex"),
+    ]),
+  });
+
+  assert.equal(isUnsubscribeTokenValid(previousToken, attributesData), true);
+});
+
 test("valid unsubscribe request updates SES and returns a success page", async () => {
   const commands = [];
   const handler = createUnsubscribeHandler({

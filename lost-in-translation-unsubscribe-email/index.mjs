@@ -34,14 +34,23 @@ export function isUnsubscribeTokenValid(token, attributesData) {
     return false;
   }
 
-  const expectedHash = attributes?.unsubscribeTokenHash;
-  if (typeof expectedHash !== "string" || !/^[a-f\d]{64}$/i.test(expectedHash)) {
-    return false;
-  }
-
   const actualHash = Buffer.from(hashUnsubscribeToken(token), "hex");
-  const storedHash = Buffer.from(expectedHash, "hex");
-  return timingSafeEqual(actualHash, storedHash);
+  let savedHashes = attributes?.unsubscribeTokenHashes;
+  if (typeof savedHashes === "string") {
+    try {
+      savedHashes = JSON.parse(savedHashes);
+    } catch {
+      savedHashes = [];
+    }
+  }
+  const expectedHashes = [
+    attributes?.unsubscribeTokenHash,
+    ...(Array.isArray(savedHashes) ? savedHashes : []),
+  ].filter((hash) => typeof hash === "string" && /^[a-f\d]{64}$/i.test(hash));
+
+  return expectedHashes.some((hash) =>
+    timingSafeEqual(actualHash, Buffer.from(hash, "hex"))
+  );
 }
 
 function htmlResponse(statusCode, title, message) {

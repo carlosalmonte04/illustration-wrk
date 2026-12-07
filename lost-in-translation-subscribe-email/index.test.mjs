@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   buildConfirmationEmail,
   buildUnsubscribeUrl,
+  createSignupHandler,
   hashUnsubscribeToken,
   handler,
   isInvalidRecaptchaAssessmentResponse,
@@ -130,4 +131,136 @@ test("confirmation email embeds the logo and custom unsubscribe link", () => {
   assert.match(html, /src="cid:book-logo"/);
   assert.match(message, /Content-ID: <book-logo>/);
   assert.match(html, /href="https:\/\/api\.example\.com\/unsubscribe-email\?email=reader%40example\.com&amp;token=token"/);
+});
+
+test("retries the welcome email for an existing contact without resending the admin notice", async () => {
+  const previousTokenHash = hashUnsubscribeToken("previous-token");
+  const updates = [];
+  const emailRequests = [];
+  const sesClient = {
+    async send(command) {
+      switch (command.constructor.name) {
+        case "CreateContactCommand":
+          throw Object.assign(new Error("Already exists"), { name: "AlreadyExistsException" });
+        case "GetContactCommand":
+          return {
+            AttributesData: JSON.stringify({
+              unsubscribeTokenHash: previousTokenHash,
+              preference: "preserved",
+            }),
+            UnsubscribeAll: false,
+          };
+        case "UpdateContactCommand":
+          updates.push(command.input);
+          return {};
+        case "SendEmailCommand":
+          emailRequests.push(command.input);
+          return {};
+        default:
+          throw new Error(`Unexpected SES command: ${command.constructor.name}`);
+      }
+    },
+  };
+  const signup = createSignupHandler({
+    sesClient,
+    verifyRecaptcha: async () => true,
+    contactListName: "LostInTranslation",
+    fromAddress: "sender@example.com",
+    adminAddress: "admin@example.com",
+  });
+
+  const result = await signup({
+    body: JSON.stringify({
+      action: "subscribe",
+      email: "reader@example.com",
+      recaptchaToken: "valid-test-token",
+    }),
+  });
+
+  assert.equal(result.statusCode, 200);
+  assert.equal(emailRequests.length, 1);
+  assert.deepEqual(emailRequests[0].Destination.ToAddresses, ["reader@example.com"]);
+  assert.equal(updates.length, 2);
+  const preparedAttributes = JSON.parse(updates[0].AttributesData);
+  assert.equal(preparedAttributes.preference, "preserved");
+  assert.ok(JSON.parse(preparedAttributes.unsubscribeTokenHashes).includes(previousTokenHash));
+  assert.equal(preparedAttributes.welcomeEmailSent, "false");
+  assert.equal(updates[1].AttributesData.includes('"welcomeEmailSent":"true"'), true);
+});
+
+test("sends the reader welcome and admin notification for a new contact", async () => {
+  const emailRequests = [];
+  const updates = [];
+  const sesClient = {
+    async send(command) {
+      if (command.constructor.name === "SendEmailCommand") {
+        emailRequests.push(command.input);
+      } else if (command.constructor.name === "UpdateContactCommand") {
+        updates.push(command.input);
+      }
+      return {};
+    },
+  };
+  const signup = createSignupHandler({
+    sesClient,
+    verifyRecaptcha: async () => true,
+    contactListName: "LostInTranslation",
+    fromAddress: "sender@example.com",
+    adminAddress: "admin@example.com",
+  });
+
+  const result = await signup({
+    body: JSON.stringify({
+      action: "subscribe",
+      email: "reader@example.com",
+      recaptchaToken: "valid-test-token",
+    }),
+  });
+
+  assert.equal(result.statusCode, 200);
+  assert.deepEqual(emailRequests.map((request) => request.Destination.ToAddresses[0]), [
+    "reader@example.com",
+    "admin@example.com",
+  ]);
+  assert.equal(JSON.parse(updates[0].AttributesData).welcomeEmailSent, "true");
+});
+
+test("does not resend the welcome email after it was recorded as sent", async () => {
+  const commands = [];
+  const sesClient = {
+    async send(command) {
+      commands.push(command);
+      if (command.constructor.name === "CreateContactCommand") {
+        throw Object.assign(new Error("Already exists"), { name: "AlreadyExistsException" });
+      }
+      if (command.constructor.name === "GetContactCommand") {
+        return {
+          AttributesData: JSON.stringify({ welcomeEmailSent: "true" }),
+          UnsubscribeAll: false,
+        };
+      }
+      throw new Error(`Unexpected SES command: ${command.constructor.name}`);
+    },
+  };
+  const signup = createSignupHandler({
+    sesClient,
+    verifyRecaptcha: async () => true,
+    contactListName: "LostInTranslation",
+    fromAddress: "sender@example.com",
+    adminAddress: "admin@example.com",
+  });
+
+  const result = await signup({
+    body: JSON.stringify({
+      action: "subscribe",
+      email: "reader@example.com",
+      recaptchaToken: "valid-test-token",
+    }),
+  });
+
+  assert.equal(result.statusCode, 200);
+  assert.deepEqual(commands.map((command) => command.constructor.name), [
+    "CreateContactCommand",
+    "GetContactCommand",
+  ]);
 });
