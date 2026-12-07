@@ -167,12 +167,12 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
   ].join("\n\n");
   const html = `<!doctype html>
 <html lang="en">
-  <body style="margin:0;background:#f7f7f5;font-family:Arial,sans-serif;color:#252525">
+  <body style="margin:0;background:#f7f7f5;font-family:Inter, ui-sans-serif, system-ui, sans-serif;color:#252525">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 12px">
       <tr><td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#fff">
           <tr><td style="padding:0">
-            <img src="cid:email-banner" width="560" alt="Lost in Translation" style="display:block;width:100%;max-width:560px;height:auto;border-radius:16px">
+            <img src="cid:email-banner" width="560" alt="Lost in Translation" style="display:block;width:100%;max-width:560px;height:auto">
           </td></tr>
           <tr><td align="center" style="padding:24px 24px 20px">
             <h1 style="font-size:22px;font-weight:400;margin:0 0 16px">Thank you for subscribing!</h1>

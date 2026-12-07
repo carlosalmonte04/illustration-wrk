@@ -129,7 +129,11 @@ test("confirmation email embeds the banner, author portrait, and custom unsubscr
   assert.match(message, /To: reader@example\.com/);
   assert.match(message, /Content-Type: multipart\/related; type="multipart\/alternative"/);
   assert.match(html, /src="cid:email-banner"/);
-  assert.match(html, /border-radius:16px/);
+  const bannerImageTag = html.match(/<img src="cid:email-banner"[^>]*>/)?.[0];
+  assert.ok(bannerImageTag);
+  assert.doesNotMatch(bannerImageTag, /border-radius/i);
+  assert.doesNotMatch(html, /max-width:560px;background:#fff;border-radius:/);
+  assert.match(html, /font-family:Inter, ui-sans-serif, system-ui, sans-serif/);
   assert.match(message, /Content-ID: <email-banner>/);
   assert.match(message, /name="email-banner\.jpg"/);
   assert.match(html, /src="cid:author-portrait"/);
