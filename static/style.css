@@ -112,6 +112,42 @@ h1 + ol, h2 + ol, h3 + ol, h4 + ol, h5 + ol, h6 + ol {
   z-index: 998;
 }
 
+.lost-in-translation-link {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1001;
+  display: block;
+  width: 48px;
+  height: 48px;
+  transition: transform 160ms ease;
+}
+
+.lost-in-translation-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lost-in-translation-link:hover {
+  transform: translateY(-2px);
+}
+
+.lost-in-translation-link:focus-visible {
+  outline: 2px solid #403e3e;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+@media only screen and (max-width: 767px) {
+  .lost-in-translation-link {
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
 /* =============================================================================
    STRUCTURE: =Head
    ========================================================================== */
