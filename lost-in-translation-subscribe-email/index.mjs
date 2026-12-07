@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
   GetSecretValueCommand,
@@ -34,6 +34,22 @@ export function normalizeEmail(value) {
 
   const email = value.trim().toLowerCase();
   return email.length <= 255 && emailPattern.test(email) ? email : null;
+}
+
+export function hashUnsubscribeToken(token) {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+export function buildUnsubscribeUrl(email, token, endpoint = process.env.UNSUBSCRIBE_ENDPOINT) {
+  const unsubscribeEndpoint = endpoint ??
+    "https://elevjzu8u0.execute-api.us-east-1.amazonaws.com/unsubscribe-email";
+  const url = new URL(unsubscribeEndpoint);
+  if (url.protocol !== "https:") {
+    throw new Error("UNSUBSCRIBE_ENDPOINT must use HTTPS");
+  }
+  url.searchParams.set("email", email);
+  url.searchParams.set("token", token);
+  return url.toString();
 }
 
 export function isRecaptchaAssessmentValid(assessment) {
@@ -133,10 +149,12 @@ async function verifyRecaptchaToken(token, userAgent) {
   return valid;
 }
 
-export function buildConfirmationEmail(fromAddress, toAddress) {
+export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
   const relatedBoundary = `----=_LostTranslation_${randomBytes(12).toString("hex")}`;
   const alternativeBoundary = `----=_LostTranslationAlternative_${randomBytes(12).toString("hex")}`;
-  const unsubscribeUrl = "{{amazonSESUnsubscribeUrl}}";
+  const escapedUnsubscribeUrl = unsubscribeUrl
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;");
   const text = [
     "Thank you for subscribing!",
     "We'll send you occasional updates about Lost in Translation.",
@@ -154,7 +172,7 @@ export function buildConfirmationEmail(fromAddress, toAddress) {
           <tr><td align="center" style="padding:8px 24px 32px">
             <h1 style="font-size:22px;font-weight:400;margin:0 0 16px">Thank you for subscribing!</h1>
             <p style="font-size:16px;line-height:1.6;margin:0 0 24px">We'll send you occasional updates about Lost in Translation.</p>
-            <p style="font-size:13px;color:#68756b;margin:0">To stop receiving emails, <a href="${unsubscribeUrl}" style="color:#587963">unsubscribe here</a>.</p>
+            <p style="font-size:13px;color:#68756b;margin:0">To stop receiving emails, <a href="${escapedUnsubscribeUrl}" style="color:#587963">unsubscribe here</a>.</p>
           </td></tr>
         </table>
       </td></tr>
@@ -246,6 +264,17 @@ export async function handler(event) {
     return response(503, { message: "Signup is temporarily unavailable." });
   }
 
+  const unsubscribeToken = randomBytes(32).toString("base64url");
+  let unsubscribeUrl;
+  try {
+    unsubscribeUrl = buildUnsubscribeUrl(email, unsubscribeToken);
+  } catch (error) {
+    console.error("The unsubscribe endpoint is not configured correctly.", {
+      errorName: error?.name,
+    });
+    return response(503, { message: "Signup is temporarily unavailable." });
+  }
+
   let captchaValid;
   try {
     captchaValid = await verifyRecaptchaToken(
@@ -267,6 +296,9 @@ export async function handler(event) {
       ContactListName: contactListName,
       EmailAddress: email,
       UnsubscribeAll: false,
+      AttributesData: JSON.stringify({
+        unsubscribeTokenHash: hashUnsubscribeToken(unsubscribeToken),
+      }),
     }));
   } catch (error) {
     if (error?.name === "AlreadyExistsException") {
@@ -283,7 +315,7 @@ export async function handler(event) {
     ses.send(new SendEmailCommand({
       FromEmailAddress: fromAddress,
       Destination: { ToAddresses: [email] },
-      Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email) } },
+      Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email, unsubscribeUrl) } },
       ListManagementOptions: { ContactListName: contactListName },
     })),
     ses.send(new SendEmailCommand({
