@@ -1,5 +1,4 @@
 const path = require("path");
-const CopyWebpackPlugin = require("copy-webpack-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
@@ -56,7 +55,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.(?:js|png|jpe?g|webp|ico|css|webmanifest)$/i,
+        test: /\.(?:js|png|jpe?g|webp|ico|css|webmanifest|json)$/i,
         type: "asset/resource",
         generator: {
           filename: "static/[name].[contenthash][ext]",
@@ -80,42 +79,6 @@ module.exports = {
       ),
       filename: "lost-in-translation/index.html",
       minify: htmlMinify,
-    }),
-    new CopyWebpackPlugin({
-      patterns: [
-        {
-          from: path.resolve(
-            __dirname,
-            "lost-in-translation/images/android-chrome-192x192.png",
-          ),
-          to: "static/lost-in-translation/android-chrome-192x192.png",
-        },
-        {
-          from: path.resolve(
-            __dirname,
-            "lost-in-translation/images/android-chrome-512x512.png",
-          ),
-          to: "static/lost-in-translation/android-chrome-512x512.png",
-        },
-        {
-          from: path.resolve(
-            __dirname,
-<<<<<<< Updated upstream
-            "Lost in Translation — How Computers Understand Human Instructions_files/images/line-background.webp",
-          ),
-          to: "lost-in-translation/images/line-background.webp",
-        },
-        {
-          from: path.resolve(
-            __dirname,
-            "Lost in Translation — How Computers Understand Human Instructions_files/images/logo-trace.json",
-=======
-            "lost-in-translation/images/logo-trace.json",
->>>>>>> Stashed changes
-          ),
-          to: "lost-in-translation/images/logo-trace.json",
-        },
-      ],
-    }),
+    })
   ],
 };
