@@ -120,7 +120,6 @@ h1 + ol, h2 + ol, h3 + ol, h4 + ol, h5 + ol, h6 + ol {
   display: block;
   width: 48px;
   height: 48px;
-  mix-blend-mode: multiply;
   transition: transform 160ms ease;
 }
 
