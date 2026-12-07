@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   buildConfirmationEmail,
   buildUnsubscribeUrl,
+  createSesFeedbackHandler,
   createSignupHandler,
   hashUnsubscribeToken,
   handler,
@@ -239,6 +240,183 @@ test("sends the reader welcome and admin notification for a new contact", async 
   ]);
   assert.deepEqual(emailRequests[0].ReplyToAddresses, ["admin@example.com"]);
   assert.equal(JSON.parse(updates[0].AttributesData).welcomeEmailSent, "true");
+});
+
+test("adds the configured SES event set only to the reader welcome email", async () => {
+  const emailRequests = [];
+  const sesClient = {
+    async send(command) {
+      if (command.constructor.name === "SendEmailCommand") {
+        emailRequests.push(command.input);
+      }
+      return {};
+    },
+  };
+  const signup = createSignupHandler({
+    sesClient,
+    verifyRecaptcha: async () => true,
+    contactListName: "LostInTranslation",
+    fromAddress: "sender@example.com",
+    adminAddress: "admin@example.com",
+    configurationSetName: "LostInTranslationEvents",
+  });
+
+  const result = await signup({
+    body: JSON.stringify({
+      action: "subscribe",
+      email: "reader@example.com",
+      recaptchaToken: "valid-test-token",
+    }),
+  });
+
+  assert.equal(result.statusCode, 200);
+  assert.equal(emailRequests[0].ConfigurationSetName, "LostInTranslationEvents");
+  assert.equal(emailRequests[1].ConfigurationSetName, undefined);
+});
+
+test("permanent SES bounces mark contacts unsubscribed and preserve attributes", async () => {
+  const updates = [];
+  const attributesData = JSON.stringify({ welcomeEmailSent: "true" });
+  const feedbackHandler = createSesFeedbackHandler({
+    contactListName: "LostInTranslation",
+    sesClient: {
+      async send(command) {
+        if (command.constructor.name === "GetContactCommand") {
+          return { UnsubscribeAll: false, AttributesData: attributesData };
+        }
+        if (command.constructor.name === "UpdateContactCommand") {
+          updates.push(command.input);
+          return {};
+        }
+        throw new Error(`Unexpected SES command: ${command.constructor.name}`);
+      },
+    },
+  });
+
+  await feedbackHandler({
+    Records: [{
+      EventSource: "aws:sns",
+      Sns: {
+        Message: JSON.stringify({
+          eventType: "Bounce",
+          bounce: {
+            bounceType: "Permanent",
+            bouncedRecipients: [{ emailAddress: "Reader@Example.com" }],
+          },
+        }),
+      },
+    }],
+  });
+
+  assert.deepEqual(updates, [{
+    ContactListName: "LostInTranslation",
+    EmailAddress: "reader@example.com",
+    UnsubscribeAll: true,
+    AttributesData: attributesData,
+  }]);
+});
+
+test("transient SES bounces do not change contact subscription state", async () => {
+  const commands = [];
+  const feedbackHandler = createSesFeedbackHandler({
+    contactListName: "LostInTranslation",
+    sesClient: {
+      async send(command) {
+        commands.push(command);
+        return {};
+      },
+    },
+  });
+
+  await feedbackHandler({
+    Records: [{
+      EventSource: "aws:sns",
+      Sns: {
+        Message: JSON.stringify({
+          notificationType: "Bounce",
+          bounce: {
+            bounceType: "Transient",
+            bouncedRecipients: [{ emailAddress: "reader@example.com" }],
+          },
+        }),
+      },
+    }],
+  });
+
+  assert.deepEqual(commands, []);
+});
+
+test("SES complaints mark contacts unsubscribed", async () => {
+  const updates = [];
+  const feedbackHandler = createSesFeedbackHandler({
+    contactListName: "LostInTranslation",
+    sesClient: {
+      async send(command) {
+        if (command.constructor.name === "GetContactCommand") {
+          return { UnsubscribeAll: false };
+        }
+        if (command.constructor.name === "UpdateContactCommand") {
+          updates.push(command.input);
+          return {};
+        }
+        throw new Error(`Unexpected SES command: ${command.constructor.name}`);
+      },
+    },
+  });
+
+  await feedbackHandler({
+    Records: [{
+      EventSource: "aws:sns",
+      Sns: {
+        Message: JSON.stringify({
+          notificationType: "Complaint",
+          complaint: {
+            complainedRecipients: [{ emailAddress: "reader@example.com" }],
+          },
+        }),
+      },
+    }],
+  });
+
+  assert.deepEqual(updates, [{
+    ContactListName: "LostInTranslation",
+    EmailAddress: "reader@example.com",
+    UnsubscribeAll: true,
+  }]);
+});
+
+test("duplicate SES feedback leaves an already-unsubscribed contact unchanged", async () => {
+  const commandNames = [];
+  const feedbackHandler = createSesFeedbackHandler({
+    contactListName: "LostInTranslation",
+    sesClient: {
+      async send(command) {
+        commandNames.push(command.constructor.name);
+        if (command.constructor.name === "GetContactCommand") {
+          return { UnsubscribeAll: true };
+        }
+        return {};
+      },
+    },
+  });
+  const event = {
+    Records: [{
+      EventSource: "aws:sns",
+      Sns: {
+        Message: JSON.stringify({
+          eventType: "Complaint",
+          complaint: {
+            complainedRecipients: [{ emailAddress: "reader@example.com" }],
+          },
+        }),
+      },
+    }],
+  };
+
+  await feedbackHandler(event);
+  await feedbackHandler(event);
+
+  assert.deepEqual(commandNames, ["GetContactCommand", "GetContactCommand"]);
 });
 
 test("does not resend the welcome email after it was recorded as sent", async () => {

@@ -297,12 +297,133 @@ function getUnsubscribeTokenHashes(attributes) {
   ))];
 }
 
+function getFeedbackRecipients(notification, eventType) {
+  const recipients = eventType === "Bounce"
+    ? notification.bounce?.bouncedRecipients ?? notification.bounce?.BouncedRecipients
+    : notification.complaint?.complainedRecipients ??
+      notification.complaint?.ComplainedRecipients;
+  if (!Array.isArray(recipients)) {
+    throw new Error(`SES ${eventType} event has no recipient list`);
+  }
+
+  const emails = recipients.map((recipient) =>
+    normalizeEmail(recipient?.emailAddress ?? recipient?.EmailAddress)
+  );
+  const validEmails = emails.filter((email) => email !== null);
+  if (validEmails.length !== emails.length) {
+    console.warn("SES feedback event contained an invalid recipient address.", {
+      eventType,
+      invalidRecipientCount: emails.length - validEmails.length,
+    });
+  }
+  return validEmails;
+}
+
+export function createSesFeedbackHandler({
+  sesClient = ses,
+  contactListName = process.env.SES_CONTACT_LIST,
+} = {}) {
+  return async function handleSesFeedback(event) {
+    if (!contactListName) {
+      throw new Error("SES_CONTACT_LIST is not configured for feedback events");
+    }
+    if (!Array.isArray(event?.Records)) {
+      throw new Error("SES feedback event must contain SNS records");
+    }
+
+    for (const record of event.Records) {
+      if (
+        record?.EventSource !== "aws:sns" &&
+        record?.eventSource !== "aws:sns"
+      ) {
+        throw new Error("SES feedback event contains a non-SNS record");
+      }
+
+      let notification;
+      try {
+        notification = JSON.parse(record.Sns?.Message);
+      } catch {
+        throw new Error("SES feedback SNS message is not valid JSON");
+      }
+      if (!notification || typeof notification !== "object") {
+        throw new Error("SES feedback SNS message must be a JSON object");
+      }
+
+      const eventType = notification.eventType ?? notification.notificationType;
+      if (eventType !== "Bounce" && eventType !== "Complaint") {
+        console.warn("Ignoring an unsupported SES feedback event.", { eventType });
+        continue;
+      }
+      if (eventType === "Bounce") {
+        const bounceType = notification.bounce?.bounceType ??
+          notification.bounce?.BounceType;
+        if (bounceType !== "Permanent") {
+          console.info("Ignoring a non-permanent SES bounce.", {
+            bounceType: bounceType ?? "unknown",
+          });
+          continue;
+        }
+      }
+
+      const emails = getFeedbackRecipients(notification, eventType);
+      for (const email of emails) {
+        let contact;
+        try {
+          contact = await sesClient.send(new GetContactCommand({
+            ContactListName: contactListName,
+            EmailAddress: email,
+          }));
+        } catch (error) {
+          if (
+            error?.name === "NotFoundException" ||
+            error?.name === "ResourceNotFoundException"
+          ) {
+            console.warn("SES feedback recipient is not in the contact list.", {
+              eventType,
+            });
+            continue;
+          }
+          console.error("SES could not find a feedback recipient contact.", {
+            eventType,
+            errorName: error?.name,
+            statusCode: error?.$metadata?.httpStatusCode,
+          });
+          throw error;
+        }
+
+        if (contact.UnsubscribeAll === true) {
+          continue;
+        }
+
+        try {
+          await sesClient.send(new UpdateContactCommand({
+            ContactListName: contactListName,
+            EmailAddress: email,
+            UnsubscribeAll: true,
+            ...(typeof contact.AttributesData === "string"
+              ? { AttributesData: contact.AttributesData }
+              : {}),
+          }));
+        } catch (error) {
+          console.error("SES could not unsubscribe a feedback recipient.", {
+            eventType,
+            errorName: error?.name,
+            statusCode: error?.$metadata?.httpStatusCode,
+          });
+          throw error;
+        }
+      }
+    }
+  };
+}
+
 export function createSignupHandler({
   sesClient = ses,
   verifyRecaptcha = verifyRecaptchaToken,
   contactListName = process.env.SES_CONTACT_LIST,
   fromAddress = process.env.SES_FROM_EMAIL,
   adminAddress = process.env.SES_ADMIN_EMAIL,
+  configurationSetName = process.env.SES_CONFIGURATION_SET,
 } = {}) {
   return async function handler(event) {
     let body;
@@ -440,6 +561,7 @@ export function createSignupHandler({
         ReplyToAddresses: [adminAddress],
         Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email, unsubscribeUrl) } },
         ListManagementOptions: { ContactListName: contactListName },
+        ...(configurationSetName ? { ConfigurationSetName: configurationSetName } : {}),
       })),
     }];
     if (sendAdminNotification) {
@@ -509,4 +631,11 @@ export function createSignupHandler({
   };
 }
 
-export const handler = createSignupHandler();
+const signupHandler = createSignupHandler();
+const sesFeedbackHandler = createSesFeedbackHandler();
+
+export async function handler(event) {
+  return Array.isArray(event?.Records)
+    ? sesFeedbackHandler(event)
+    : signupHandler(event);
+}
