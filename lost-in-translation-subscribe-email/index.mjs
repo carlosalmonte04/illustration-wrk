@@ -413,6 +413,7 @@ export function createSignupHandler({
       promise: sesClient.send(new SendEmailCommand({
         FromEmailAddress: fromAddress,
         Destination: { ToAddresses: [email] },
+        ReplyToAddresses: [adminAddress],
         Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email, unsubscribeUrl) } },
         ListManagementOptions: { ContactListName: contactListName },
       })),

@@ -222,6 +222,7 @@ test("sends the reader welcome and admin notification for a new contact", async 
     "reader@example.com",
     "admin@example.com",
   ]);
+  assert.deepEqual(emailRequests[0].ReplyToAddresses, ["admin@example.com"]);
   assert.equal(JSON.parse(updates[0].AttributesData).welcomeEmailSent, "true");
 });
 
