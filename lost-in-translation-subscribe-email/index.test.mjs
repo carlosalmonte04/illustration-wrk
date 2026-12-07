@@ -113,7 +113,7 @@ test("the legacy custom CAPTCHA challenge action is rejected", async () => {
  assert.equal(JSON.parse(result.body).message, "Invalid signup action.");
 });
 
-test("confirmation email embeds the logo and custom unsubscribe link", () => {
+test("confirmation email embeds the banner, author portrait, and custom unsubscribe link", () => {
   const unsubscribeUrl = "https://api.example.com/unsubscribe-email?email=reader%40example.com&token=token";
   const message = buildConfirmationEmail(
     "sender@example.com",
@@ -128,8 +128,14 @@ test("confirmation email embeds the logo and custom unsubscribe link", () => {
 
   assert.match(message, /To: reader@example\.com/);
   assert.match(message, /Content-Type: multipart\/related; type="multipart\/alternative"/);
-  assert.match(html, /src="cid:book-logo"/);
-  assert.match(message, /Content-ID: <book-logo>/);
+  assert.match(html, /src="cid:email-banner"/);
+  assert.match(html, /border-radius:16px/);
+  assert.match(message, /Content-ID: <email-banner>/);
+  assert.match(message, /name="email-banner\.jpg"/);
+  assert.match(html, /src="cid:author-portrait"/);
+  assert.match(html, /border-radius:50%/);
+  assert.match(message, /Content-ID: <author-portrait>/);
+  assert.match(message, /name="carlos-almonte-portrait\.jpg"/);
   assert.match(html, /href="https:\/\/api\.example\.com\/unsubscribe-email\?email=reader%40example\.com&amp;token=token"/);
 });
 

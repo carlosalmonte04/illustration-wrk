@@ -15,7 +15,8 @@ import {
 const ses = new SESv2Client({});
 const secretsManager = new SecretsManagerClient({});
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const logoImage = readFileSync(new URL("./google_square_clean_1200x1200.jpg", import.meta.url));
+const bannerImage = readFileSync(new URL("./email-banner.jpg", import.meta.url));
+const authorPortrait = readFileSync(new URL("./carlos-almonte-portrait.jpg", import.meta.url));
 const allowedRecaptchaHostnames = new Set([
   "carlos-almonte.com",
   "www.carlos-almonte.com",
@@ -161,6 +162,7 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
   const text = [
     "Thank you for subscribing!",
     "We'll send you occasional updates about Lost in Translation.",
+    "Written by Carlos D. Almonte",
     `To stop receiving emails, unsubscribe here: ${unsubscribeUrl}`,
   ].join("\n\n");
   const html = `<!doctype html>
@@ -168,13 +170,28 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
   <body style="margin:0;background:#f7f7f5;font-family:Arial,sans-serif;color:#252525">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 12px">
       <tr><td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#fff">
-          <tr><td align="center" style="padding:32px 24px 16px">
-            <img src="cid:book-logo" width="120" height="120" alt="Lost in Translation logo" style="display:block;width:120px;height:120px;object-fit:contain;margin:0 auto">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden">
+          <tr><td style="padding:0">
+            <img src="cid:email-banner" width="560" alt="Lost in Translation" style="display:block;width:100%;max-width:560px;height:auto;border-radius:16px">
           </td></tr>
-          <tr><td align="center" style="padding:8px 24px 32px">
+          <tr><td align="center" style="padding:24px 24px 20px">
             <h1 style="font-size:22px;font-weight:400;margin:0 0 16px">Thank you for subscribing!</h1>
             <p style="font-size:16px;line-height:1.6;margin:0 0 24px">We'll send you occasional updates about Lost in Translation.</p>
+          </td></tr>
+          <tr><td style="padding:0 24px 24px">
+            <table role="presentation" cellspacing="0" cellpadding="0">
+              <tr>
+                <td width="72" valign="middle" style="padding-right:16px">
+                  <img src="cid:author-portrait" width="72" height="72" alt="Portrait of Carlos D. Almonte" style="display:block;width:72px;height:72px;border-radius:50%">
+                </td>
+                <td valign="middle">
+                  <p style="font-size:13px;font-weight:400;color:#68756b;margin:0 0 4px">Written by</p>
+                  <p style="font-size:17px;font-weight:400;margin:0">Carlos D. Almonte</p>
+                </td>
+              </tr>
+            </table>
+          </td></tr>
+          <tr><td align="center" style="padding:0 24px 32px">
             <p style="font-size:13px;color:#68756b;margin:0">To stop receiving emails, <a href="${escapedUnsubscribeUrl}" style="color:#587963">unsubscribe here</a>.</p>
           </td></tr>
         </table>
@@ -204,12 +221,19 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
     wrapBase64(Buffer.from(html, "utf8").toString("base64")),
     `--${alternativeBoundary}--`,
     `--${relatedBoundary}`,
-    'Content-Type: image/jpeg; name="google_square_clean_1200x1200.jpg"',
+    'Content-Type: image/jpeg; name="email-banner.jpg"',
     "Content-Transfer-Encoding: base64",
-    "Content-ID: <book-logo>",
-    'Content-Disposition: inline; filename="google_square_clean_1200x1200.jpg"',
+    "Content-ID: <email-banner>",
+    'Content-Disposition: inline; filename="email-banner.jpg"',
     "",
-    wrapBase64(logoImage.toString("base64")),
+    wrapBase64(bannerImage.toString("base64")),
+    `--${relatedBoundary}`,
+    'Content-Type: image/jpeg; name="carlos-almonte-portrait.jpg"',
+    "Content-Transfer-Encoding: base64",
+    "Content-ID: <author-portrait>",
+    'Content-Disposition: inline; filename="carlos-almonte-portrait.jpg"',
+    "",
+    wrapBase64(authorPortrait.toString("base64")),
     `--${relatedBoundary}--`,
   ].join("\r\n");
 
