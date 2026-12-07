@@ -200,7 +200,7 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
   </body>
 </html>`;
   const raw = [
-    `From: ${fromAddress}`,
+    `From: "Lost in Translation" <${fromAddress}>`,
     `To: ${toAddress}`,
     "Subject: Thank you for subscribing!",
     "MIME-Version: 1.0",
