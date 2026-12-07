@@ -224,6 +224,15 @@ function response(statusCode, body) {
   };
 }
 
+function safeSesErrorMessage(error) {
+  if (typeof error?.message !== "string") {
+    return undefined;
+  }
+  return error.message
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+    .slice(0, 300);
+}
+
 function parseBody(event) {
   if (typeof event.body !== "string") {
     return event.body ?? event;
@@ -399,27 +408,33 @@ export function createSignupHandler({
       }
     }
 
-    const emailRequests = [
-      sesClient.send(new SendEmailCommand({
+    const emailRequests = [{
+      type: "reader",
+      promise: sesClient.send(new SendEmailCommand({
         FromEmailAddress: fromAddress,
         Destination: { ToAddresses: [email] },
         Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email, unsubscribeUrl) } },
         ListManagementOptions: { ContactListName: contactListName },
       })),
-    ];
+    }];
     if (sendAdminNotification) {
-      emailRequests.push(sesClient.send(new SendEmailCommand({
-        FromEmailAddress: fromAddress,
-        Destination: { ToAddresses: [adminAddress] },
-        Content: {
-          Simple: {
-            Subject: { Data: "New Lost in Translation signup" },
-            Body: { Text: { Data: `New launch-list signup: ${email}` } },
+      emailRequests.push({
+        type: "admin",
+        promise: sesClient.send(new SendEmailCommand({
+          FromEmailAddress: fromAddress,
+          Destination: { ToAddresses: [adminAddress] },
+          Content: {
+            Simple: {
+              Subject: { Data: "New Lost in Translation signup" },
+              Body: { Text: { Data: `New launch-list signup: ${email}` } },
+            },
           },
-        },
-      })));
+        })),
+      });
     }
-    const emailResults = await Promise.allSettled(emailRequests);
+    const emailResults = await Promise.allSettled(
+      emailRequests.map(({ promise }) => promise),
+    );
     const readerEmailResult = emailResults[0];
     let contactUpdateError;
     if (readerEmailResult.status === "fulfilled") {
@@ -441,16 +456,23 @@ export function createSignupHandler({
       }
     }
 
-    const failures = emailResults
-      .filter((result) => result.status === "rejected")
-      .map((result) => result.reason);
+    const failures = emailResults.flatMap((result, index) =>
+      result.status === "rejected"
+        ? [{ type: emailRequests[index].type, error: result.reason }]
+        : []
+    );
     if (contactUpdateError) {
-      failures.push(contactUpdateError);
+      failures.push({ type: "welcome-status", error: contactUpdateError });
     }
     if (failures.length > 0) {
       console.error("Signup email delivery was incomplete.", {
-        errorNames: failures.map((error) => error?.name),
-        statusCodes: failures.map((error) => error?.$metadata?.httpStatusCode),
+        failures: failures.map(({ type, error }) => ({
+          type,
+          errorName: error?.name,
+          statusCode: error?.$metadata?.httpStatusCode,
+          requestId: error?.$metadata?.requestId,
+          message: safeSesErrorMessage(error),
+        })),
       });
       return response(202, {
         message: "You have successfully subscribed.",
