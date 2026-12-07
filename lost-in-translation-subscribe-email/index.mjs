@@ -184,7 +184,7 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
     `To: ${toAddress}`,
     "Subject: Thank you for subscribing!",
     "MIME-Version: 1.0",
-    `Content-Type: multipart/related; type="text/html"; boundary="${relatedBoundary}"`,
+    `Content-Type: multipart/related; type="multipart/alternative"; boundary="${relatedBoundary}"`,
     "",
     `--${relatedBoundary}`,
     `Content-Type: multipart/alternative; boundary="${alternativeBoundary}"`,
