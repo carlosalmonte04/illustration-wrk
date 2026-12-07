@@ -126,6 +126,7 @@ test("confirmation email embeds the banner, author portrait, and custom unsubscr
   assert.ok(encodedHtml);
   const html = Buffer.from(encodedHtml.replace(/\r\n/g, ""), "base64").toString("utf8");
 
+  assert.match(message, /From: "Lost in Translation" <sender@example\.com>/);
   assert.match(message, /To: reader@example\.com/);
   assert.match(message, /Content-Type: multipart\/related; type="multipart\/alternative"/);
   assert.match(html, /src="cid:email-banner"/);
@@ -231,6 +232,10 @@ test("sends the reader welcome and admin notification for a new contact", async 
   assert.deepEqual(emailRequests.map((request) => request.Destination.ToAddresses[0]), [
     "reader@example.com",
     "admin@example.com",
+  ]);
+  assert.deepEqual(emailRequests.map((request) => request.FromEmailAddress), [
+    "sender@example.com",
+    "sender@example.com",
   ]);
   assert.deepEqual(emailRequests[0].ReplyToAddresses, ["admin@example.com"]);
   assert.equal(JSON.parse(updates[0].AttributesData).welcomeEmailSent, "true");
