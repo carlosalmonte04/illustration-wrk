@@ -126,6 +126,7 @@ test("confirmation email embeds the logo and custom unsubscribe link", () => {
   const html = Buffer.from(encodedHtml.replace(/\r\n/g, ""), "base64").toString("utf8");
 
   assert.match(message, /To: reader@example\.com/);
+  assert.match(message, /Content-Type: multipart\/related; type="multipart\/alternative"/);
   assert.match(html, /src="cid:book-logo"/);
   assert.match(message, /Content-ID: <book-logo>/);
   assert.match(html, /href="https:\/\/api\.example\.com\/unsubscribe-email\?email=reader%40example\.com&amp;token=token"/);
