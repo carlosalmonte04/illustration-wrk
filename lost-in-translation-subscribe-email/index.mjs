@@ -572,7 +572,7 @@ export function createSignupHandler({
           Destination: { ToAddresses: [adminAddress] },
           Content: {
             Simple: {
-              Subject: { Data: "New Lost in Translation signup" },
+              Subject: { Data: "New Lost in Translation Signup" },
               Body: { Text: { Data: `New launch-list signup: ${email}` } },
             },
           },
@@ -621,9 +621,8 @@ export function createSignupHandler({
           message: safeSesErrorMessage(error),
         })),
       });
-      return response(202, {
-        message: "You have successfully subscribed.",
-        warning: "Your signup is saved, but one or more emails could not be sent yet.",
+      return response(200, {
+        message: "You have successfully subscribed."
       });
     }
 
