@@ -83,9 +83,9 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: path.resolve(
         __dirname,
-        "lost-in-translation/privacy-policy.html",
+        "lost-in-translation/privacy-policy/index.html",
       ),
-      filename: "lost-in-translation/privacy-policy.html",
+      filename: "lost-in-translation/privacy-policy/index.html",
       minify: htmlMinify,
     })
   ],

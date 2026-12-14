@@ -61,7 +61,7 @@ jobs:
         run: |
           BUCKET="${{ secrets.AWS_S3_BUCKET }}"
           PAGE="./dist/lost-in-translation/index.html"
-          PRIVACY_PAGE="./dist/lost-in-translation/privacy-policy.html"
+          PRIVACY_PAGE="./dist/lost-in-translation/privacy-policy/index.html"
 
           aws s3 cp \
             "${PAGE}" \
@@ -77,7 +77,7 @@ jobs:
 
           aws s3 cp \
             "${PRIVACY_PAGE}" \
-            "s3://${BUCKET}/lost-in-translation/privacy-policy.html" \
+            "s3://${BUCKET}/lost-in-translation/privacy-policy/index.html" \
             --content-type "text/html; charset=utf-8" \
             --cache-control "public,max-age=60"
 
