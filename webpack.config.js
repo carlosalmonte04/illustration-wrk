@@ -79,6 +79,14 @@ module.exports = {
       ),
       filename: "lost-in-translation/index.html",
       minify: htmlMinify,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.resolve(
+        __dirname,
+        "lost-in-translation/privacy-policy.html",
+      ),
+      filename: "lost-in-translation/privacy-policy.html",
+      minify: htmlMinify,
     })
   ],
 };
