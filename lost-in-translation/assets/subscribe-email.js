@@ -240,6 +240,14 @@
         throw new Error(result.message || "We couldn't complete your signup.");
       }
 
+      if (response.ok) {
+        gtag("event", "conversion", {
+            send_to: "AW-18617399896/hXNqCJjwocYdENj0u61F",
+            value: 1,
+            currency: "USD"
+        });
+      }
+
       submittedEmails.set(email, true);
       setStatus(
         form,
