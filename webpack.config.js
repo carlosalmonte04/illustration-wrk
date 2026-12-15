@@ -31,6 +31,7 @@ module.exports = {
     filename: "static/[name].[contenthash].js",
     publicPath: "/",
     clean: true,
+    crossOriginLoading: 'anonymous'
   },
     devServer: {
     port: 3000,
@@ -87,6 +88,10 @@ module.exports = {
       ),
       filename: "lost-in-translation/privacy-policy/index.html",
       minify: htmlMinify,
-    })
+    }),
+    new SubresourceIntegrityPlugin({
+      hashFuncNames: ['sha384'],
+      enabled: 'auto',
+    }),
   ],
 };
