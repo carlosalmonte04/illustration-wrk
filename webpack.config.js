@@ -1,7 +1,7 @@
 const path = require("path");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const SubresourceIntegrityPlugin = require("webpack-subresource-integrity");
+const {SubresourceIntegrityPlugin} = require("webpack-subresource-integrity");
 
 const htmlMinify = {
   collapseBooleanAttributes: true,
