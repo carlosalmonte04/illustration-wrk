@@ -107,3 +107,30 @@ jobs:
           aws s3 sync \
             ./portfolio-visit-notify \
             "s3://${BUCKET}/portfolio-visit-notify/"
+
+      - name: Sync Lambda functions
+        run: |
+          cd lost-in-translation-subscribe-email && npm ci && cd ../
+          cd lost-in-translation-unsubscribe-email && npm ci && cd ../
+          cd email-forwarder && npm ci && cd ../
+
+          cd lost-in-translation-subscribe-email && zip -r ../function.zip . && cd ../
+          cd lost-in-translation-unsubscribe-email && zip -r ../function.zip . && cd ../
+          cd email-forwarder && zip -r ../function.zip . && cd ../
+
+      - name: Deploy to AWS Lambda
+        run: |
+          BUCKET="${{ secrets.AWS_S3_BUCKET }}"
+
+          aws lambda update-function-code \
+            --function-name lost-in-translation-subscribe-email \
+            --zip-file fileb://lost-in-translation-subscribe-email/function.zip
+
+          aws lambda update-function-code \
+            --function-name lost-in-translation-unsubscribe-email \
+            --zip-file fileb://lost-in-translation-unsubscribe-email/function.zip
+
+          aws lambda update-function-code \
+            --function-name email-forwarder \
+            --zip-file fileb://email-forwarder/function.zip
+
