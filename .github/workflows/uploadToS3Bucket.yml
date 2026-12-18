@@ -42,6 +42,15 @@ jobs:
             )
           done
 
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::262996808057:role/github-s3-role
+          aws-region: ${{ secrets.AWS_REGION }}
+          retry-max-attempts: 3
+          output-credentials: true
+          unset-current-credentials: true
+
       - name: Deploy to AWS Lambda
         run: |
           for function in \
@@ -73,15 +82,6 @@ jobs:
 
       - name: Production build
         run: npm run build
-
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: arn:aws:iam::262996808057:role/github-s3-role
-          aws-region: ${{ secrets.AWS_REGION }}
-          retry-max-attempts: 3
-          output-credentials: true
-          unset-current-credentials: true
 
       - name: Upload index.html
         run: |
