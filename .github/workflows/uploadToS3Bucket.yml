@@ -63,7 +63,8 @@ jobs:
             aws lambda update-function-code \
               --region us-east-1 \
               --function-name "$function" \
-              --zip-file "fileb://$function/function.zip"
+              --zip-file "fileb://$function/function.zip" \
+              --publish
 
             aws lambda wait function-updated \
               --region us-east-1 \
