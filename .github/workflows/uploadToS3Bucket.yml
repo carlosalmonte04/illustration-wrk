@@ -58,20 +58,16 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Test signup Lambda
+      - name: Test lambda functions
         run: |
-          (cd "$dir" && npm ci)
-          npm test --prefix lost-in-translation-subscribe-email
-
-      - name: Test unsubscribe Lambda
-        run: |
-          (cd "$dir" && npm ci)
-          npm test --prefix lost-in-translation-unsubscribe-email
-
-      - name: Test forward Lambda
-        run: |
-          (cd "$dir" && npm ci)
-          npm test --prefix forward-incoming-email
+          for dir in \
+            lost-in-translation-subscribe-email \
+            lost-in-translation-unsubscribe-email \
+            forward-incoming-email
+          do
+            (cd "$dir" && npm ci)
+            npm test --prefix "$dir"
+          done
 
   deploy:
     runs-on: ubuntu-latest
