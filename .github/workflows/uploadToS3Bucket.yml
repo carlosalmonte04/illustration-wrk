@@ -41,6 +41,21 @@ jobs:
               zip -qr function.zip .
             )
           done
+      
+      - name: Test signup Lambda
+        run: |
+          npm ci --prefix lost-in-translation-subscribe-email
+          npm test --prefix lost-in-translation-subscribe-email
+
+      - name: Test unsubscribe Lambda
+        run: |
+          npm ci --prefix lost-in-translation-unsubscribe-email
+          npm test --prefix lost-in-translation-unsubscribe-email
+
+      - name: Test forward Lambda
+        run: |
+          npm ci --prefix forward-incoming-email
+          npm test --prefix forward-incoming-email
 
       - name: Configure AWS Credentials For Lambda Deployment
         uses: aws-actions/configure-aws-credentials@v4
@@ -64,21 +79,12 @@ jobs:
               --region us-east-1 \
               --function-name "$function" \
               --zip-file "fileb://$function/function.zip"
+              --publish
 
             aws lambda wait function-updated \
               --region us-east-1 \
               --function-name "$function"
           done
-
-      - name: Test signup Lambda
-        run: |
-          npm ci --prefix lost-in-translation-subscribe-email
-          npm test --prefix lost-in-translation-subscribe-email
-
-      - name: Test unsubscribe Lambda
-        run: |
-          npm ci --prefix lost-in-translation-unsubscribe-email
-          npm test --prefix lost-in-translation-unsubscribe-email
 
       - name: Production build
         run: npm run build
