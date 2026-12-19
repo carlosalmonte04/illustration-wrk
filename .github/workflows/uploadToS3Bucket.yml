@@ -30,7 +30,7 @@ jobs:
           for dir in \
             lost-in-translation-subscribe-email \
             lost-in-translation-unsubscribe-email \
-            email-forwarder
+            forward-incoming-email
           do
             echo "Packaging $dir"
 
@@ -56,7 +56,7 @@ jobs:
           for function in \
             lost-in-translation-subscribe-email \
             lost-in-translation-unsubscribe-email \
-            email-forwarder
+            forward-incoming-email
           do
             echo "Deploying $function"
 
