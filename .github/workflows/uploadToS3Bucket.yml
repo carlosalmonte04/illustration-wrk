@@ -42,6 +42,9 @@ jobs:
             )
           done
 
+      - name: Production build
+        run: npm run build
+
   test:
     runs-on: ubuntu-latest
     environment: production
@@ -50,21 +53,15 @@ jobs:
     steps:
       - name: Test signup Lambda
         run: |
-          npm ci --prefix lost-in-translation-subscribe-email
           npm test --prefix lost-in-translation-subscribe-email
 
       - name: Test unsubscribe Lambda
         run: |
-          npm ci --prefix lost-in-translation-unsubscribe-email
           npm test --prefix lost-in-translation-unsubscribe-email
 
       - name: Test forward Lambda
         run: |
-          npm ci --prefix forward-incoming-email
           npm test --prefix forward-incoming-email
-
-      - name: Production build
-        run: npm run build
 
   deploy:
     runs-on: ubuntu-latest
