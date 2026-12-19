@@ -41,7 +41,12 @@ jobs:
               zip -qr function.zip .
             )
           done
-      
+
+  test:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
       - name: Test signup Lambda
         run: |
           npm ci --prefix lost-in-translation-subscribe-email
@@ -57,6 +62,14 @@ jobs:
           npm ci --prefix forward-incoming-email
           npm test --prefix forward-incoming-email
 
+      - name: Production build
+        run: npm run build
+
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
       - name: Configure AWS Credentials For Lambda Deployment
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -78,16 +91,13 @@ jobs:
             aws lambda update-function-code \
               --region us-east-1 \
               --function-name "$function" \
-              --zip-file "fileb://$function/function.zip"
+              --zip-file "fileb://$function/function.zip" \
               --publish
 
             aws lambda wait function-updated \
               --region us-east-1 \
               --function-name "$function"
           done
-
-      - name: Production build
-        run: npm run build
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -158,4 +168,3 @@ jobs:
           aws s3 sync \
             ./portfolio-visit-notify \
             "s3://${BUCKET}/portfolio-visit-notify/"
-
