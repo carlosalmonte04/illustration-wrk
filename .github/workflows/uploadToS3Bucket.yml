@@ -45,6 +45,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     environment: production
+    needs: build
 
     steps:
       - name: Test signup Lambda
@@ -68,6 +69,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: production
+    needs: test
 
     steps:
       - name: Configure AWS Credentials For Lambda Deployment
