@@ -51,6 +51,13 @@ jobs:
     needs: build
 
     steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
       - name: Test signup Lambda
         run: |
           npm test --prefix lost-in-translation-subscribe-email
@@ -69,6 +76,13 @@ jobs:
     needs: test
 
     steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
       - name: Configure AWS Credentials For Lambda Deployment
         uses: aws-actions/configure-aws-credentials@v4
         with:
