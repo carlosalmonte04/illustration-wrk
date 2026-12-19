@@ -81,6 +81,11 @@ jobs:
           npm ci --prefix lost-in-translation-unsubscribe-email
           npm test --prefix lost-in-translation-unsubscribe-email
 
+      - name: Test forward email Lambda
+        run: |
+          npm ci --prefix forward-incoming-email
+          npm test --prefix forward-incoming-email
+
       - name: Production build
         run: npm run build
 
