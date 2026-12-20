@@ -8,7 +8,7 @@
     let recaptchaApiPromise;
 
     function setStatus(form, message, isError = false, isWarning = false) {
-        const status = form.querySelector('[role="status"]');
+        const status = form.querySelector('output, [role="status"]');
         status.textContent = message;
         status.classList.toggle("text-destructive", isError);
         status.style.color = isError || !message ? "" : isWarning ? "#684a1f" : "#31563b";
@@ -131,8 +131,8 @@
 
         const emailInput = form.querySelector("#email");
         const submit = form.querySelector('button[type="submit"]');
-        const status = form.querySelector('[role="status"]');
-        if (!emailInput || !submit || !status) {
+        const status = form.querySelector('output, [role="status"]');
+        if (!emailInput || !submit) {
             return;
         }
 
@@ -142,6 +142,7 @@
       <p id="captcha-question" class="mt-2 text-sm text-muted-foreground" data-captcha-question aria-live="polite"></p>
       <div class="mt-3" data-recaptcha-widget hidden></div>
     `;
+
         form.insertBefore(wrapper, status);
 
         const state = {
