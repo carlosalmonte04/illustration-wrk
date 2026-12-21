@@ -13,6 +13,8 @@ import {
   parseRecaptchaApiKeySecret,
 } from "./index.mjs";
 
+process.env.UNSUBSCRIBE_ENDPOINT = "https://api.example.com/unsubscribe-email";
+
 test("normalizes valid email addresses and rejects invalid input", () => {
   assert.equal(normalizeEmail("  Reader@Example.com "), "reader@example.com");
   assert.equal(normalizeEmail("not-an-email"), null);
