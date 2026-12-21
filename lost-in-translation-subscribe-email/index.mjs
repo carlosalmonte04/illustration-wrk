@@ -163,40 +163,8 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
     "Written by Carlos D. Almonte",
     `To stop receiving emails, unsubscribe here: ${unsubscribeUrl}`,
   ].join("\n\n");
-  const html = `<!doctype html>
-<html lang="en">
-  <body style="margin:0;background:#f7f7f5;font-family:Inter, ui-sans-serif, system-ui, sans-serif;color:#252525">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 12px">
-      <tr><td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#fff">
-          <tr><td style="padding:0">
-            <img src="cid:email-banner" width="560" alt="Lost in Translation" style="display:block;width:100%;max-width:560px;height:auto">
-          </td></tr>
-          <tr><td align="center" style="padding:24px 24px 20px">
-            <h1 style="font-size:22px;font-weight:400;margin:0 0 16px">Thank you for subscribing!</h1>
-            <p style="font-size:16px;line-height:1.6;margin:0 0 24px">We'll send you occasional updates about Lost in Translation.</p>
-          </td></tr>
-          <tr><td style="padding:0 24px 24px">
-            <table role="presentation" cellspacing="0" cellpadding="0">
-              <tr>
-                <td width="72" valign="middle" style="padding-right:16px">
-                  <img src="cid:author-portrait" width="72" height="72" alt="Portrait of Carlos D. Almonte" style="display:block;width:72px;height:72px;border-radius:50%">
-                </td>
-                <td valign="middle">
-                  <p style="font-size:13px;font-weight:400;color:#68756b;margin:0 0 4px">Written by</p>
-                  <p style="font-size:17px;font-weight:400;margin:0">Carlos D. Almonte</p>
-                </td>
-              </tr>
-            </table>
-          </td></tr>
-          <tr><td align="center" style="padding:0 24px 32px">
-            <p style="font-size:13px;color:#68756b;margin:0">To stop receiving emails, <a href="${escapedUnsubscribeUrl}" style="color:#587963">unsubscribe here</a>.</p>
-          </td></tr>
-        </table>
-      </td></tr>
-    </table>
-  </body>
-</html>`;
+  const html = readFileSync(new URL("./confirmation-email.html", import.meta.url), "utf8")
+    .replaceAll("{{UNSUBSCRIBE_URL}}", escapedUnsubscribeUrl);
   const raw = [
     `From: "Lost in Translation" <${fromAddress}>`,
     `To: ${toAddress}`,
