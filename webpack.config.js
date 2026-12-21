@@ -1,7 +1,8 @@
 const path = require("path");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const {SubresourceIntegrityPlugin} = require("webpack-subresource-integrity");
+const { SubresourceIntegrityPlugin } = require("webpack-subresource-integrity");
+const CopyWebpackPlugin = require("copy-webpack-plugin");
 
 const htmlMinify = {
   collapseBooleanAttributes: true,
@@ -26,7 +27,11 @@ const htmlMinify = {
 
 module.exports = {
   mode: "production",
-  entry: {},
+  entry: {
+    "root-manifest-icons": "./static/manifest-icons.js",
+    "lost-in-translation-manifest-icons":
+      "./lost-in-translation/assets/manifest-icons.js",
+  },
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "static/[name].[contenthash].js",
@@ -34,7 +39,7 @@ module.exports = {
     clean: true,
     crossOriginLoading: 'anonymous'
   },
-    devServer: {
+  devServer: {
     port: 3000,
     hot: true
   },
@@ -57,10 +62,46 @@ module.exports = {
   module: {
     rules: [
       {
+        test: /android-chrome-(?:192x192|512x512)\.png$/i,
+        exclude: path.resolve(__dirname, "lost-in-translation"),
+        type: "asset/resource",
+        generator: {
+          filename: "static/[name][ext]",
+        },
+      },
+      {
+        test: /android-chrome-(?:192x192|512x512)\.png$/i,
+        include: path.resolve(__dirname, "lost-in-translation"),
+        type: "asset/resource",
+        generator: {
+          filename: "static/lost-in-translation/[name][ext]",
+        },
+      },
+      {
         test: /\.(?:js|png|jpe?g|webp|ico|css|webmanifest)$/i,
+        exclude: [
+          path.resolve(__dirname, "lost-in-translation"),
+          path.resolve(__dirname, "static/manifest-icons.js"),
+          /android-chrome-(?:192x192|512x512)\.png$/i,
+        ],
         type: "asset/resource",
         generator: {
           filename: "static/[name].[contenthash][ext]",
+        },
+      },
+      {
+        test: /\.(?:js|png|jpe?g|webp|ico|css|webmanifest)$/i,
+        include: path.resolve(__dirname, "lost-in-translation"),
+        exclude: [
+          path.resolve(
+            __dirname,
+            "lost-in-translation/assets/manifest-icons.js"
+          ),
+          /android-chrome-(?:192x192|512x512)\.png$/i,
+        ],
+        type: "asset/resource",
+        generator: {
+          filename: "static/lost-in-translation/[name].[contenthash][ext]",
         },
       },
       {

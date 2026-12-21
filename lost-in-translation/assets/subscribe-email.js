@@ -142,7 +142,6 @@
       <p id="captcha-question" class="mt-2 text-sm text-muted-foreground" data-captcha-question aria-live="polite"></p>
       <div class="mt-3" data-recaptcha-widget hidden></div>
     `;
-
         form.insertBefore(wrapper, status);
 
         const state = {
