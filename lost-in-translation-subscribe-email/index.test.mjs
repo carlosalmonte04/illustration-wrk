@@ -134,11 +134,11 @@ test("confirmation email embeds the banner, author portrait, and custom unsubscr
   assert.match(message, /Content-Type: multipart\/related; type="multipart\/alternative"/);
   assert.match(html, /id="book-cover-image"/);
   assert.match(html, /font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif/);
-  assert.match(message, /Content-ID: <email-banner>/);
-  assert.match(message, /name="email-banner\.jpg"/);
+  assert.match(message, /Content-ID: <book-cover>/);
+  assert.match(message, /name="book-cover\.png"/);
   assert.match(html, /id="author-avatar"/);
   assert.match(message, /Content-ID: <author-portrait>/);
-  assert.match(message, /name="carlos-almonte-portrait\.jpg"/);
+  assert.match(message, /name="carlos-almonte-portrait\.jpeg"/);
   assert.match(html, /href="https:\/\/api\.example\.com\/unsubscribe-email\?email=reader%40example\.com&amp;token=token"/);
 });
 
