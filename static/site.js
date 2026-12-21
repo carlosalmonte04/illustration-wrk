@@ -1,6 +1,12 @@
-fetch(
-  "https://elevjzu8u0.execute-api.us-east-1.amazonaws.com/production/track-visit",
-);
+const trackVisit = async () => {
+    await fetch(
+        "https://elevjzu8u0.execute-api.us-east-1.amazonaws.com/production/track-visit",
+    );
+}
+
+if (window.location.hostname !== "localhost" || !window.location.hostname.startsWith("127.") || !window.location.hostname.startsWith("dev")) {
+    trackVisit().then(() => {}).catch(console.error)
+}
 
 let message = "";
 const TIMEOUT = 1500;
@@ -14,13 +20,13 @@ const sendMessageToLambda = () => {
       method: "POST",
       body: JSON.stringify({ message: (message || "").trim() }),
     },
-  );
+  ).catch(console.error);
 };
 
 window.addEventListener("keydown", (event) => {
   if (window.timeout) clearTimeout(window.timeout);
   if (event.key === "Enter") {
-    sendMessageToLambda();
+    // sendMessageToLambda();
     return;
   }
   if (event.key === "Backspace") {
@@ -34,6 +40,6 @@ window.addEventListener("keydown", (event) => {
   }
   if (ALLOWED_CHARACTERS.includes(event.key)) {
     message += event.key;
-    window.timeout = setTimeout(() => sendMessageToLambda(), TIMEOUT);
+    // window.timeout = setTimeout(() => sendMessageToLambda(), TIMEOUT);
   }
 });

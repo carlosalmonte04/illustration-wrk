@@ -1651,6 +1651,11 @@
         line-height: var(--tw-leading, var(--text-7xl--line-height))
     }
 
+    h1.text-7xl {
+        font-size: var(--text-7xl);
+        line-height: var(--tw-leading, var(--text-7xl--line-height))
+    }
+
     .text-base {
         font-size: var(--text-base);
         line-height: var(--tw-leading, var(--text-base--line-height))
