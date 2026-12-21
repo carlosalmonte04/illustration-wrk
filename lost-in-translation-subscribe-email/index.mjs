@@ -44,9 +44,7 @@ export function hashUnsubscribeToken(token) {
 }
 
 export function buildUnsubscribeUrl(email, token, endpoint = process.env.UNSUBSCRIBE_ENDPOINT) {
-  const unsubscribeEndpoint = endpoint ??
-    "https://elevjzu8u0.execute-api.us-east-1.amazonaws.com/unsubscribe-email";
-  const url = new URL(unsubscribeEndpoint);
+  const url = new URL(endpoint);
   if (url.protocol !== "https:") {
     throw new Error("UNSUBSCRIBE_ENDPOINT must use HTTPS");
   }
