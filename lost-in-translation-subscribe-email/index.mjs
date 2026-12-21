@@ -15,8 +15,8 @@ import {
 const ses = new SESv2Client({});
 const secretsManager = new SecretsManagerClient({});
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const bannerImage = readFileSync(new URL("./email-banner.jpg", import.meta.url));
-const authorPortrait = readFileSync(new URL("./carlos-almonte-portrait.jpg", import.meta.url));
+const bannerImage = readFileSync(new URL("./book-cover.png", import.meta.url));
+const authorPortrait = readFileSync(new URL("./author-portrait.jpeg", import.meta.url));
 const allowedRecaptchaHostnames = new Set([
   "carlos-almonte.com",
   "www.carlos-almonte.com",
