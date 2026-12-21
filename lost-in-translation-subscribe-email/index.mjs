@@ -189,7 +189,7 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
     `--${relatedBoundary}`,
     'Content-Type: image/jpeg; name="email-banner.jpg"',
     "Content-Transfer-Encoding: base64",
-    "Content-ID: <email-banner>",
+    "Content-ID: <book-cover>",
     'Content-Disposition: inline; filename="email-banner.jpg"',
     "",
     wrapBase64(bannerImage.toString("base64")),
