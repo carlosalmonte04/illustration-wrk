@@ -4,7 +4,7 @@ const trackVisit = async () => {
     );
 }
 
-if (window.location.hostname !== "localhost" || !window.location.hostname.startsWith("127.") || !window.location.hostname.startsWith("dev")) {
+if (window.location.hostname !== "localhost" && !window.location.hostname.startsWith("127.") && !window.location.hostname.startsWith("dev")) {
     trackVisit().then(() => {}).catch(console.error)
 }
 
