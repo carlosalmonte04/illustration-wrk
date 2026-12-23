@@ -26,6 +26,28 @@ const allowedRecaptchaHostnames = new Set([
   "127.0.0.1",
 ]);
 
+function isValidGoogleWebhookKey(providedKey, expectedKey = process.env.GOOGLE_ADS_WEBHOOK_KEY) {
+  if (typeof providedKey !== "string" || typeof expectedKey !== "string" || !expectedKey) {
+    return false;
+  }
+  const providedBuf = Buffer.from(providedKey, "utf8");
+  const expectedBuf = Buffer.from(expectedKey, "utf8");
+  if (providedBuf.length !== expectedBuf.length) {
+    return false;
+  }
+  return timingSafeEqual(providedBuf, expectedBuf);
+}
+
+function extractGoogleAdsEmail(userColumnData) {
+  if (!Array.isArray(userColumnData)) {
+    return null;
+  }
+  const emailCol = userColumnData.find(
+    (col) => col?.column_id === "EMAIL" || col?.columnId === "EMAIL"
+  );
+  return normalizeEmail(emailCol?.string_value ?? emailCol?.stringValue);
+}
+
 function wrapBase64(value) {
   return value.match(/.{1,76}/g).join("\r\n");
 }
@@ -399,21 +421,47 @@ export function createSignupHandler({
       return response(400, { message: "Invalid request body." });
     }
 
-    const email = normalizeEmail(body?.email);
-    if (!email) {
-      return response(400, { message: "Please enter a valid email address." });
-    }
+    const isGoogleAdsWebhook =
+      typeof body?.google_key === "string" || Array.isArray(body?.user_column_data);
 
-    if (body.action !== "subscribe") {
-      return response(400, { message: "Invalid signup action." });
-    }
+    let email;
 
-    if (
-      typeof body.recaptchaToken !== "string" ||
-      !body.recaptchaToken ||
-      body.recaptchaToken.length > 8192
-    ) {
-      return response(400, { message: "Please complete the Google reCAPTCHA check." });
+    if (isGoogleAdsWebhook) {
+      if (!isValidGoogleWebhookKey(body.google_key)) {
+        console.warn("Rejected Google Ads webhook due to invalid google_key.");
+        return response(401, { message: "Invalid webhook key." });
+      }
+
+      // Return 200 immediately for Google Ads "Send test data" clicks
+      if (body.is_test === true) {
+        console.info("Google Ads test webhook verified.", { leadId: body.lead_id });
+        return response(200, {});
+      }
+
+      email = extractGoogleAdsEmail(body.user_column_data);
+      if (!email) {
+        console.warn("Google Ads webhook missing a valid EMAIL column.", { leadId: body.lead_id });
+        // Return 200 so Google Ads does not endlessly retry malformed lead fields
+        return response(200, { message: "No valid email provided." });
+      }
+    } else {
+      // Existing website signup flow
+      email = normalizeEmail(body?.email);
+      if (!email) {
+        return response(400, { message: "Please enter a valid email address." });
+      }
+
+      if (body.action !== "subscribe") {
+        return response(400, { message: "Invalid signup action." });
+      }
+
+      if (
+        typeof body.recaptchaToken !== "string" ||
+        !body.recaptchaToken ||
+        body.recaptchaToken.length > 8192
+      ) {
+        return response(400, { message: "Please complete the Google reCAPTCHA check." });
+      }
     }
 
     if (!contactListName || !fromAddress || !adminAddress) {
@@ -433,18 +481,24 @@ export function createSignupHandler({
       return response(503, { message: "Signup is temporarily unavailable." });
     }
 
-    let captchaValid;
-    try {
-      captchaValid = await verifyRecaptcha(
-        body.recaptchaToken,
-        event.headers?.["user-agent"] ?? event.headers?.["User-Agent"],
-      );
-    } catch (error) {
-      console.error("Google reCAPTCHA verification is unavailable.", {
-        errorName: error?.name,
-      });
-      return response(503, { message: "Google reCAPTCHA is temporarily unavailable. Please try again." });
+    if (!isGoogleAdsWebhook) {
+      let captchaValid;
+      try {
+        captchaValid = await verifyRecaptcha(
+          body.recaptchaToken,
+          event.headers?.["user-agent"] ?? event.headers?.["User-Agent"],
+        );
+      } catch (error) {
+        console.error("Google reCAPTCHA verification is unavailable.", {
+          errorName: error?.name,
+        });
+        return response(503, { message: "Google reCAPTCHA is temporarily unavailable. Please try again." });
+      }
+      if (!captchaValid) {
+        return response(400, { message: "Google could not verify the CAPTCHA. Please try again." });
+      }
     }
+
     if (!captchaValid) {
       return response(400, { message: "Google could not verify the CAPTCHA. Please try again." });
     }
