@@ -499,10 +499,6 @@ export function createSignupHandler({
       }
     }
 
-    if (!captchaValid) {
-      return response(400, { message: "Google could not verify the CAPTCHA. Please try again." });
-    }
-
     let sendAdminNotification = true;
     let contactAttributes = {
       unsubscribeTokenHash,
