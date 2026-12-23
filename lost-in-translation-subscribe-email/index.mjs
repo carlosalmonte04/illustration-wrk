@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { timingSafeEqual } from 'node:crypto';
 import {
   GetSecretValueCommand,
   SecretsManagerClient,
