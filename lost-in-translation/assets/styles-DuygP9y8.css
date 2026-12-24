@@ -3932,3 +3932,7 @@
         animation: none;
     }
 }
+
+.logo-image {
+    transform: translate(0px, 184px);
+}
