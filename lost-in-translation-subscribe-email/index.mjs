@@ -174,7 +174,7 @@ async function verifyRecaptchaToken(token, userAgent) {
   return valid;
 }
 
-export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
+export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl, emailTemplate = process.env.THANK_YOU_FOR_SUBSCRIBING_HTML || "./confirmation-email.html") {
   const relatedBoundary = `----=_LostTranslation_${randomBytes(12).toString("hex")}`;
   const alternativeBoundary = `----=_LostTranslationAlternative_${randomBytes(12).toString("hex")}`;
   const escapedUnsubscribeUrl = unsubscribeUrl
@@ -186,8 +186,13 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl) {
     "Written by Carlos D. Almonte",
     `To stop receiving emails, unsubscribe here: ${unsubscribeUrl}`,
   ].join("\n\n");
-  const html = readFileSync(new URL("./confirmation-email.html", import.meta.url), "utf8")
+  let html = readFileSync(new URL(emailTemplate, import.meta.url), "utf8")
     .replaceAll("{{UNSUBSCRIBE_URL}}", escapedUnsubscribeUrl);
+  
+  if (emailTemplate !== process.env.THANK_YOU_FOR_SUBSCRIBING_HTML && emailTemplate !== "./confirmation-email.html") {
+    html = readFileSync(new URL("./confirmation-email.html", import.meta.url), "utf8").replaceAll("{{UNSUBSCRIBE_URL}}", escapedUnsubscribeUrl);
+  }
+
   const raw = [
     `From: "Lost in Translation" <${fromAddress}>`,
     `To: ${toAddress}`,
@@ -576,7 +581,7 @@ export function createSignupHandler({
         FromEmailAddress: fromAddress,
         Destination: { ToAddresses: [email] },
         ReplyToAddresses: [adminAddress],
-        Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email, unsubscribeUrl) } },
+        Content: { Raw: { Data: buildConfirmationEmail(fromAddress, email, unsubscribeUrl, body.emailTemplate) } },
         ListManagementOptions: { ContactListName: contactListName },
         ...(configurationSetName ? { ConfigurationSetName: configurationSetName } : {}),
       })),
