@@ -3918,7 +3918,7 @@
 
 .logo-dot-reveal {
     opacity: 0;
-    animation: 6s ease-out both logo-dot-reveal
+    animation: .12s step-start both logo-dot-reveal
 }
 
 @keyframes logo-dot-reveal {
@@ -3952,6 +3952,7 @@
     }
 }
 
-/* .logo-image {
-    transform: translate(0px, 184px);
-} */
+h1 {
+    font-size: var(--text-7xl);
+    line-height: var(--tw-leading, var(--text-7xl--line-height))
+}
