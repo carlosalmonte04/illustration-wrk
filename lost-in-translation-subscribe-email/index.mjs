@@ -16,7 +16,8 @@ import {
 const ses = new SESv2Client({});
 const secretsManager = new SecretsManagerClient({});
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const bannerImage = readFileSync(new URL("./book-cover.png", import.meta.url));
+const holidayStarburst = readFileSync(new URL("./holiday-2027-starburst.png", import.meta.url));
+const bookCover = readFileSync(new URL("./book-cover.png", import.meta.url));
 const authorPortrait = readFileSync(new URL("./author-portrait.jpeg", import.meta.url));
 const allowedRecaptchaHostnames = new Set([
   "carlos-almonte.com",
@@ -215,12 +216,19 @@ export function buildConfirmationEmail(fromAddress, toAddress, unsubscribeUrl, e
     wrapBase64(Buffer.from(html, "utf8").toString("base64")),
     `--${alternativeBoundary}--`,
     `--${relatedBoundary}`,
+    'Content-Type: image/jpeg; name="holiday-2027-starburst.png"',
+    "Content-Transfer-Encoding: base64",
+    "Content-ID: <holiday-2027-starburst>",
+    'Content-Disposition: inline; filename="holiday-2027-starburst.png"',
+    "",
+    wrapBase64(holidayStarburst.toString("base64")),
+    `--${relatedBoundary}`,
     'Content-Type: image/jpeg; name="book-cover.png"',
     "Content-Transfer-Encoding: base64",
     "Content-ID: <book-cover>",
     'Content-Disposition: inline; filename="book-cover.png"',
     "",
-    wrapBase64(bannerImage.toString("base64")),
+    wrapBase64(bookCover.toString("base64")),
     `--${relatedBoundary}`,
     'Content-Type: image/jpeg; name="carlos-almonte-portrait.jpeg"',
     "Content-Transfer-Encoding: base64",
