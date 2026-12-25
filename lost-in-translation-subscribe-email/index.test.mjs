@@ -138,7 +138,7 @@ test("confirmation email embeds the banner, author portrait, and custom unsubscr
   assert.match(message, /name="book-cover\.png"/);
   assert.match(html, /id="author-avatar"/);
   assert.match(message, /Content-ID: <author-portrait>/);
-  assert.match(message, /name="carlos-almonte-portrait\.jpeg"/);
+  assert.match(message, /name="author-portrait\.jpeg"/);
   assert.match(html, /href="https:\/\/api\.example\.com\/unsubscribe-email\?email=reader%40example\.com&amp;token=token"/);
 });
 
