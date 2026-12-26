@@ -43,6 +43,8 @@ test("keeps older unsubscribe tokens valid after a welcome-email retry", () => {
 
 test("valid unsubscribe request updates SES and returns a success page", async () => {
   const commands = [];
+  process.env.SES_FROM_EMAIL = "sender@email.com"
+  process.env.SES_ADMIN_EMAIL = "receiver@email.com";
   const handler = createUnsubscribeHandler({
     contactListName: "LostInTranslation",
     sesClient: {
@@ -60,6 +62,7 @@ test("valid unsubscribe request updates SES and returns a success page", async (
   assert.deepEqual(commands.map((command) => command.constructor.name), [
     "GetContactCommand",
     "UpdateContactCommand",
+    "SendEmailCommand"
   ]);
   assert.equal(commands[0].input.EmailAddress, "reader@example.com");
   assert.equal(commands[1].input.UnsubscribeAll, true);
