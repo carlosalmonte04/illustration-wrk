@@ -151,7 +151,7 @@ export function createUnsubscribeHandler({
             }));
             await sesClient.send(new SendEmailCommand({
                 FromEmailAddress: fromAddress,
-                Destination: { ToAddresses: [process.env.ADMIN_EMAIL] },
+                Destination: { ToAddresses: [process.env.SES_ADMIN_EMAIL] },
                 Content: {
                     Simple: {
                         Subject: { Data: "New Lost in Translation Unsubscribe" },
