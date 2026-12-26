@@ -3,6 +3,7 @@ import {
     GetContactCommand,
     SESv2Client,
     UpdateContactCommand,
+    SendEmailCommand
 } from "@aws-sdk/client-sesv2";
 
 const ses = new SESv2Client({});
@@ -150,7 +151,7 @@ export function createUnsubscribeHandler({
                 UnsubscribeAll: true,
             }));
             await sesClient.send(new SendEmailCommand({
-                FromEmailAddress: fromAddress,
+                FromEmailAddress: process.env.SES_FROM_EMAIL,
                 Destination: { ToAddresses: [process.env.SES_ADMIN_EMAIL] },
                 Content: {
                     Simple: {
