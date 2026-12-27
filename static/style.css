@@ -319,6 +319,7 @@ h1 + ol, h2 + ol, h3 + ol, h4 + ol, h5 + ol, h6 + ol {
   -ms-transform: scale(0.35) rotate(30.2deg) translate(423px, 178px);
   -webkit-transform: scale(0.35) rotate(30.2deg) translate(423px, 178px);
   transform: scale(0.35) rotate(30.2deg) translate(423px, 178px);
+  cursor: pointer;
 }
 
 @keyframes fade-in {
