@@ -1,26 +1,143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lost in Translation — How Computers Understand Human Instructions</title>
-  <meta name="author" content="Carlos D. Almonte">
-  <meta name="description" content="A book coming in 2027. Join the mailing list to hear when it launches.">
-  <meta property="og:title" content="Lost in Translation">
-  <meta property="og:description" content="A book coming in 2027. Join the mailing list.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#fff">
-  <link rel="icon" type="image/x-icon" href="./images/favicon.ico" sizes="16x16 32x32 48x48 64x64">
-  <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
-  <link rel="manifest" href="./images/site.webmanifest">
-  <link rel="preload" as="image" href="./images/line.webp">
-  <link rel="preload" as="image" href="./images/line-background.webp">
-  <link rel="stylesheet" href="https://cdn01.its.msstate.edu/e/normalize/1.1.3/normalize.css"
-    integrity="sha384-qkfssLrM+FRAdV6qwA4YsuKEy4LZm+myhwWcc/cwIY8qWeuEqMkBDru8KJPoR2ZS" crossorigin="anonymous" />
-  <link rel="stylesheet" href="./assets/styles-DuygP9y8.css">
-  <link rel="stylesheet" href="./assets/subscribe-theme.css">
-  <script async src="https://www.googletagmanager.com/gtm.js?id=G-BG03KRCMNN"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost in Translation — Editorial Studio Variation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="canonical" href="https://carlos-almonte.com/lost-in-translation" />
+  <meta property="og:url" content="https://carlos-almonte.com/lost-in-translation" />
+  <meta property="og:image" content="https://carlos-almonte.com/lost-in-translation" />
+  <script id="tailwind-config" data-stitch-original-src="f7a4d3fc04b5056d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'ink-deep': '#1C1B1C',
+            'paper-pure': '#FFFFFF',
+            'paper-edge': '#EAE7EA',
+            'light-primary': '#5D5E67',
+            'light-on-primary': '#F8F7FF',
+            'light-primary-container': '#E2E2EC',
+            'light-on-primary-container': '#50515A',
+            'light-secondary': '#5F5F62',
+            'light-on-secondary': '#FAF8FC',
+            'light-secondary-container': '#E4E2E6',
+            'light-on-secondary-container': '#515155',
+            'light-tertiary': '#625B77',
+            'light-on-tertiary': '#FDF7FF',
+            'light-tertiary-container': '#DCD2F4',
+            'light-on-tertiary-container': '#4D4762',
+            'light-error': '#9F403D',
+            'light-on-error': '#FFF7F6',
+            'light-error-container': '#FE8983',
+            'light-on-error-container': '#752121',
+            'light-background': '#FCF8F9',
+            'light-on-background': '#323235',
+            'light-surface': '#FCF8F9',
+            'light-surface-dim': '#DBD9DD',
+            'light-surface-bright': '#FCF8F9',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F6F3F4',
+            'light-surface-container': '#F0EDEF',
+            'light-surface-container-high': '#EAE7EA',
+            'light-surface-container-highest': '#E4E2E5',
+            'light-on-surface': '#323235',
+            'light-surface-variant': '#E4E2E5',
+            'light-on-surface-variant': '#5F5F61',
+            'light-outline': '#7B7A7D',
+            'light-outline-variant': '#B3B1B4',
+            'dark-primary': '#C5C6D0',
+            'dark-on-primary': '#3E4048',
+            'dark-primary-container': '#45464F',
+            'dark-on-primary-container': '#CFCFDA',
+            'dark-secondary': '#9E9DA1',
+            'dark-on-secondary': '#1F2023',
+            'dark-secondary-container': '#3B3B3F',
+            'dark-on-secondary-container': '#C0BEC3',
+            'dark-tertiary': '#EAE1FF',
+            'dark-on-tertiary': '#56506B',
+            'dark-tertiary-container': '#DCD2F4',
+            'dark-on-tertiary-container': '#4D4762',
+            'dark-error': '#EE7D77',
+            'dark-on-error': '#490106',
+            'dark-error-container': '#7F2927',
+            'dark-on-error-container': '#FF9993',
+            'dark-background': '#0E0E0F',
+            'dark-on-background': '#E7E4E8',
+            'dark-surface': '#0E0E0F',
+            'dark-surface-dim': '#0E0E0F',
+            'dark-surface-bright': '#2C2C2F',
+            'dark-surface-container-lowest': '#000000',
+            'dark-surface-container-low': '#131314',
+            'dark-surface-container': '#19191B',
+            'dark-surface-container-high': '#1F1F21',
+            'dark-surface-container-highest': '#252528',
+            'dark-on-surface': '#E7E4E8',
+            'dark-surface-variant': '#252528',
+            'dark-on-surface-variant': '#ACAAAD',
+            'dark-outline': '#767578',
+            'dark-outline-variant': '#48484A',
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['58px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '300' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '300' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'title-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
@@ -32,102 +149,254 @@
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
   </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
 
-<body>
-  <main class="min-h-screen bg-background font-sans text-foreground">
-    <div class="mx-auto flex min-h-screen max-w-3xl flex-col px-6 py-10">
-      <section class="flex flex-1 flex-col justify-center py-16">
-        <h1 class="text-5xl font-light tracking-tight sm:text-7xl">Lost in Translation</h1>
-        <p class="mt-4 text-lg font-light text-muted-foreground sm:text-2xl">How Computers Understand Human
-          Instructions</p>
-        <svg viewBox="0 0 1600 832" role="img"
-          aria-label="The official flower-like line being drawn, flowing into a wave, a straight line, and dots"
-          class="h-auto w-full mix-blend-multiply">
-          <defs>
-            <mask id="official-logo" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="832" style="mask-type:alpha">
-              <path
-                d="M229.00 211.00 L230.00 215.00 L231.00 215.00 L233.00 219.00 L236.00 221.00 L236.00 224.00 L233.00 224.00 L228.00 220.00 L217.00 214.00 L217.00 213.00 L214.00 211.00 L212.00 211.00 L210.50 209.50 L212.00 211.00 L214.00 211.00 L217.00 213.00 L217.00 214.00 L220.00 215.00 L233.00 224.00 L236.00 224.00 L242.00 227.00 L242.00 228.00 L246.00 229.00 L247.00 231.00 L252.57 231.00 L250.00 239.00 L250.00 244.00 L249.00 244.00 L248.00 251.00 L247.00 251.00 L247.00 255.00 L246.00 258.00 L245.00 258.00 L244.00 265.00 L243.00 265.00 L243.00 267.00 L242.00 267.00 L242.00 270.00 L241.00 270.00 L240.00 275.00 L239.00 275.00 L239.00 278.00 L238.00 278.00 L237.00 282.00 L236.00 282.00 L236.00 284.00 L235.00 284.00 L234.00 286.00 L234.00 288.00 L233.00 288.00 L229.00 295.50 L228.00 293.00 L225.00 291.00 L221.00 285.00 L220.00 282.00 L218.00 280.00 L218.00 278.00 L217.00 278.00 L217.00 275.00 L216.00 275.00 L215.00 273.00 L214.00 266.00 L213.00 266.00 L213.00 263.00 L212.00 262.00 L212.00 248.50 L213.00 247.00 L218.00 247.00 L218.00 246.00 L224.00 244.00 L227.00 244.00 L227.00 243.00 L229.00 243.00 L229.00 242.00 L234.00 241.00 L236.00 240.00 L236.00 239.00 L240.00 238.00 L247.00 233.00 L252.57 231.00 L254.00 228.00 L254.00 224.00 L255.00 223.00 L256.00 213.00 L258.00 208.00 L258.00 201.00 L259.00 200.00 L259.00 194.00 L260.00 193.00 L260.00 176.50 L256.00 177.00 L255.00 178.00 L251.00 178.00 L250.00 179.00 L246.00 179.00 L246.00 180.00 L244.00 180.00 L244.00 181.00 L235.00 182.00 L235.00 183.00 L232.00 183.00 L231.00 184.00 L220.00 183.00 L220.00 182.00 L215.00 181.00 L213.00 179.00 L209.25 178.00 L209.00 195.00 L210.00 196.00 L210.00 223.00 L211.00 223.00 L211.00 227.00 L211.00 223.00 L210.00 223.00 L210.50 209.50 L208.00 207.00 L196.00 200.00 L192.00 200.00 L190.00 204.00 L189.00 204.00 L177.00 222.00 L188.00 224.00 L188.00 225.00 L200.00 226.00 L201.00 227.00 L211.00 227.00 L211.00 247.00 L212.00 248.50 L206.00 249.00 L205.00 250.00 L198.00 250.00 L197.00 251.00 L192.00 251.00 L191.00 252.00 L160.50 251.50 L161.00 249.00 L163.00 247.00 L163.00 245.00 L164.00 245.00 L166.00 241.00 L166.00 239.00 L167.00 239.00 L168.00 236.00 L169.00 236.00 L169.00 234.00 L177.00 222.00 L171.00 220.00 L166.00 217.00 L164.00 217.00 L164.00 216.00 L161.00 215.00 L161.00 214.00 L159.00 214.00 L159.00 213.00 L156.00 212.00 L156.00 211.00 L150.00 207.00 L144.00 199.00 L143.00 199.00 L139.00 193.00 L139.00 191.00 L138.00 191.00 L136.00 185.00 L135.00 185.00 L135.00 182.00 L134.00 181.00 L148.00 181.00 L149.00 182.00 L155.00 182.00 L155.00 183.00 L163.00 184.00 L163.00 185.00 L168.00 186.00 L168.00 187.00 L171.00 187.00 L171.00 188.00 L173.00 188.00 L173.00 189.00 L175.00 189.00 L175.00 190.00 L178.00 190.00 L178.00 191.00 L182.00 192.00 L182.00 193.00 L186.00 195.00 L188.00 195.00 L189.00 197.00 L191.00 197.00 L191.00 198.00 L193.50 199.50 L202.00 187.00 L208.00 182.00 L209.25 178.00 L207.00 174.00 L196.00 166.00 L196.00 165.00 L192.00 163.00 L192.00 162.00 L188.00 160.00 L188.00 159.00 L175.00 152.00 L175.00 151.00 L169.00 149.00 L169.00 148.00 L166.00 148.00 L166.00 147.00 L164.00 147.00 L164.00 146.00 L156.00 145.00 L155.00 144.00 L145.00 144.00 L137.00 148.00 L134.00 151.00 L132.00 156.00 L131.00 156.00 L131.00 159.00 L130.00 160.00 L131.00 175.00 L132.00 175.00 L134.00 181.00 L123.00 182.00 L123.00 183.00 L116.00 184.00 L116.00 185.00 L110.00 187.00 L110.00 188.00 L106.00 190.00 L101.00 195.00 L98.00 200.00 L98.00 203.00 L97.00 203.00 L96.00 206.00 L96.00 211.00 L97.00 212.00 L97.00 215.00 L98.00 215.00 L98.00 219.00 L99.00 219.00 L99.00 221.00 L100.00 221.00 L104.00 228.00 L109.00 232.00 L109.00 233.00 L121.00 241.00 L127.00 243.00 L127.00 244.00 L130.00 244.00 L133.00 245.00 L133.00 246.00 L136.00 246.00 L136.00 247.00 L140.00 247.00 L140.00 248.00 L143.00 248.00 L143.00 249.00 L155.00 250.00 L156.00 251.00 L160.50 251.50 L159.00 253.00 L156.00 262.00 L155.00 262.00 L155.00 265.00 L154.00 268.00 L153.00 268.00 L152.00 275.00 L150.00 279.00 L149.00 291.00 L148.00 292.00 L148.00 303.00 L149.00 304.00 L150.00 314.00 L151.00 314.00 L151.00 316.00 L152.00 316.00 L152.00 318.00 L157.00 326.00 L158.00 326.00 L161.00 330.00 L164.00 331.00 L164.00 332.00 L166.00 332.00 L166.00 333.00 L172.00 335.00 L182.00 335.00 L183.00 334.00 L186.00 334.00 L189.00 333.00 L189.00 332.00 L192.00 332.00 L192.00 331.00 L194.00 331.00 L194.00 330.00 L200.00 327.00 L209.00 320.00 L215.00 314.00 L215.00 313.00 L217.00 312.00 L220.00 307.00 L221.00 307.00 L225.00 302.00 L226.00 299.00 L228.00 298.00 L229.00 295.50 L235.00 302.00 L236.00 302.00 L236.00 303.00 L237.00 303.00 L237.00 304.00 L242.00 307.00 L242.00 308.00 L252.00 313.00 L256.00 313.00 L257.00 314.00 L267.00 313.00 L267.00 312.00 L269.00 312.00 L276.00 306.00 L278.00 301.00 L279.00 301.00 L280.00 294.00 L281.00 293.00 L280.00 278.00 L279.00 278.00 L279.00 275.00 L278.00 272.00 L277.00 272.00 L277.00 269.00 L276.00 269.00 L271.00 257.00 L264.00 246.00 L261.00 243.00 L260.00 239.00 L253.00 235.00 L252.57 231.00 L273.00 232.00 L274.00 231.00 L284.00 230.00 L284.00 229.00 L289.00 228.00 L289.00 227.00 L295.00 225.00 L295.00 224.00 L300.00 222.00 L322.00 207.00 L322.00 206.00 L330.00 202.00 L333.33 202.33 L334.00 210.00 L335.00 211.00 L334.00 224.00 L333.00 227.00 L332.00 227.00 L331.00 232.00 L330.00 232.00 L329.00 235.00 L328.00 235.00 L328.00 237.00 L326.00 238.00 L325.00 241.00 L324.00 241.00 L323.00 243.00 L320.00 244.00 L320.00 245.00 L317.00 246.00 L317.00 247.00 L314.00 247.00 L314.00 248.00 L312.00 248.00 L312.00 249.00 L308.00 249.00 L307.00 250.00 L293.00 249.00 L293.00 248.00 L287.00 247.00 L281.00 245.00 L281.00 244.00 L277.00 244.00 L277.00 243.00 L271.00 242.00 L271.00 241.00 L267.00 241.00 L267.00 240.00 L262.00 238.00 L259.00 239.00 L256.00 237.00 L256.00 236.00 L253.00 235.00 L252.57 231.00 L264.00 222.00 L264.00 221.00 L265.00 221.00 L265.00 220.00 L266.00 220.00 L272.00 214.00 L272.00 213.00 L274.00 212.00 L277.00 207.00 L278.00 207.00 L279.00 204.00 L280.00 204.00 L281.00 201.00 L282.00 201.00 L282.00 199.00 L283.00 199.00 L284.00 196.00 L285.00 196.00 L285.00 193.00 L286.00 193.00 L287.00 189.00 L288.00 189.00 L288.00 186.00 L289.00 186.00 L289.00 184.00 L290.00 184.00 L291.00 177.00 L293.00 174.00 L293.00 164.00 L294.00 163.00 L293.00 150.00 L292.00 149.00 L292.00 146.00 L291.00 146.00 L290.00 138.00 L288.00 135.00 L288.00 133.00 L287.00 133.00 L286.00 129.00 L285.00 129.00 L284.00 125.00 L283.00 125.00 L283.00 123.00 L282.00 123.00 L277.00 115.00 L276.00 115.00 L276.00 114.00 L275.00 114.00 L275.00 113.00 L274.00 113.00 L269.00 107.00 L265.00 105.00 L265.00 104.00 L262.00 102.00 L259.00 101.00 L259.00 100.00 L254.00 99.00 L254.00 98.00 L252.00 98.00 L252.00 97.00 L237.00 97.00 L234.00 98.00 L234.00 99.00 L232.00 99.00 L232.00 100.00 L230.00 100.00 L225.00 104.00 L225.00 105.00 L221.00 108.00 L216.00 118.00 L215.00 118.00 L215.00 121.00 L214.00 121.00 L214.00 124.00 L213.00 124.00 L213.00 127.00 L212.00 127.00 L212.00 132.00 L211.00 133.00 L210.00 143.00 L209.00 144.00 L209.00 172.00 L208.00 173.00 L209.25 178.00 L225.00 163.00 L232.00 159.00 L232.00 158.00 L236.00 157.00 L236.00 156.00 L238.00 156.00 L238.00 155.00 L241.00 154.00 L247.00 154.00 L247.00 155.00 L249.00 155.00 L249.00 156.00 L252.00 157.00 L256.00 162.00 L257.00 165.00 L258.00 165.00 L258.00 168.00 L259.00 168.00 L259.00 171.00 L260.00 172.00 L260.00 176.50 L267.00 176.00 L268.00 175.00 L291.00 175.00 L294.00 176.00 L302.00 176.00 L306.00 178.00 L312.00 179.00 L323.00 186.00 L327.00 192.00 L328.00 192.00 L335.00 205.00 L337.00 205.00 L338.00 207.00 L342.00 211.00 L346.00 213.00 L346.00 214.00 L349.00 214.00 L349.00 215.00 L351.00 215.00 L351.00 216.00 L355.00 216.00 L356.00 217.00 L366.00 215.00 L366.00 212.00 L365.00 211.00 L358.00 206.00 L355.00 205.00 L355.00 204.00 L349.00 202.00 L349.00 201.00 L340.00 201.00 L339.00 200.00 L336.00 200.00 L333.33 202.33 L336.00 200.00 L339.00 200.00 L340.00 201.00 L349.00 201.00 L349.00 202.00 L355.00 204.00 L355.00 205.00 L358.00 206.00 L365.00 211.00 L366.00 214.00 L371.00 214.00 L371.00 216.00 L375.00 223.00 L382.00 230.00 L388.00 232.00 L388.00 233.00 L392.00 233.00 L393.00 234.00 L399.50 234.00 L406.00 232.00 L406.00 231.00 L408.00 231.00 L408.00 230.00 L410.00 230.00 L410.00 229.00 L416.00 224.00 L419.00 218.00 L420.00 218.00 L420.00 216.00 L421.00 216.00 L421.00 214.00 L422.00 212.00 L423.00 212.00 L423.00 209.00 L424.00 209.00 L424.00 207.00 L425.00 205.00 L426.00 205.00 L426.00 202.00 L427.00 202.00 L427.00 200.00 L428.00 200.00 L428.00 198.00 L429.00 198.00 L429.00 196.00 L430.00 196.00 L433.00 190.00 L434.00 190.00 L439.00 184.00 L442.00 183.00 L442.00 182.00 L444.00 182.00 L444.00 181.00 L450.00 179.00 L459.00 179.00 L468.00 183.00 L468.00 184.00 L472.00 186.00 L472.00 187.00 L477.00 191.00 L479.00 195.00 L480.00 195.00 L482.00 199.00 L483.00 199.00 L484.00 202.00 L485.00 202.00 L486.00 205.00 L488.00 206.00 L488.00 208.00 L491.00 210.00 L491.00 212.00 L492.00 212.00 L492.00 213.00 L493.00 213.00 L493.00 214.00 L494.00 214.00 L494.00 215.00 L500.00 221.00 L501.00 221.00 L502.00 223.00 L505.00 224.00 L505.00 225.00 L507.00 225.00 L507.00 226.00 L511.00 228.00 L517.00 230.00 L521.00 230.00 L522.00 231.00 L527.00 231.00 L535.00 228.00 L538.00 228.00 L538.00 227.00 L544.00 225.00 L544.00 224.00 L547.00 223.00 L547.00 222.00 L549.00 222.00 L549.00 221.00 L552.00 220.00 L552.00 219.00 L556.00 217.00 L556.00 216.00 L562.00 213.00 L563.00 211.00 L565.00 211.00 L566.00 209.00 L570.00 208.00 L571.00 206.00 L574.00 206.00 L574.00 205.00 L577.00 204.00 L577.00 203.00 L580.00 203.00 L580.00 202.00 L582.00 202.00 L582.00 201.00 L592.00 200.00 L593.00 199.00 L608.00 200.00 L620.00 204.00 L620.00 205.00 L626.00 207.00 L626.00 208.00 L629.00 209.00 L629.00 210.00 L633.00 211.00 L634.00 213.00 L638.00 214.00 L638.00 215.00 L641.00 216.00 L641.00 217.00 L643.00 217.00 L643.00 218.00 L646.00 219.00 L646.00 220.00 L648.00 220.00 L648.00 221.00 L650.00 221.00 L650.00 222.00 L652.00 222.00 L652.00 223.00 L654.00 223.00 L654.00 224.00 L656.00 224.00 L656.00 225.00 L658.00 225.00 L661.00 227.00 L663.00 227.00 L663.00 228.00 L666.00 228.00 L673.00 231.00 L679.00 231.00 L680.00 232.00 L694.00 232.00 L695.00 231.00 L701.00 231.00 L709.00 228.00 L712.00 228.00 L712.00 227.00 L715.00 227.00 L715.00 226.00 L717.00 226.00 L717.00 225.00 L720.00 225.00 L720.00 224.00 L722.00 224.00 L722.00 223.00 L724.00 223.00 L724.00 222.00 L726.00 222.00 L726.00 221.00 L728.00 221.00 L728.00 220.00 L730.00 220.00 L730.00 219.00 L732.00 219.00 L732.00 218.00 L734.00 218.00 L734.00 217.00 L737.00 217.00 L737.00 216.00 L743.00 214.00 L743.00 213.00 L745.00 213.00 L745.00 212.00 L747.00 212.00 L747.00 211.00 L750.00 211.00 L750.00 210.00 L752.00 210.00 L752.00 209.00 L755.00 209.00 L761.00 206.00 L774.00 205.00 L775.00 204.00 L790.00 204.00 L791.00 205.00 L803.00 206.00 L804.00 207.00 L815.00 209.00 L818.00 211.00 L821.00 211.00 L828.00 214.00 L832.00 214.00 L833.00 215.00 L836.00 215.00 L836.00 216.00 L845.00 217.00 L846.00 218.00 L853.00 218.00 L854.00 219.00 L884.00 219.00 L885.00 218.00 L928.00 217.00 L929.00 216.00 L978.00 216.00 L979.00 217.00 L1047.00 217.00 L1048.00 216.00 L1050.00 217.00 L1128.00 217.00 L1129.00 216.00 L1170.00 216.00 L1171.00 217.00 L1180.00 217.00 L1181.00 216.00 L1184.00 216.00 L1186.00 217.00"
-                pathLength="1" transform="translate(160 242.8) scale(0.8)" fill="none" stroke="currentColor"
-                stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="logo-line-draw"></path>
-              <circle cx="1207" cy="216" r="4" fill="white" transform="translate(160 242.8) scale(0.8)"
-                class="logo-dot-reveal" style="animation-delay:5400ms"></circle>
-              <circle cx="1241" cy="216" r="4" fill="white" transform="translate(160 242.8) scale(0.8)"
-                class="logo-dot-reveal" style="animation-delay:6200ms"></circle>
-              <circle cx="1280" cy="216" r="4" fill="white" transform="translate(160 242.8) scale(0.8)"
-                class="logo-dot-reveal" style="animation-delay:7000ms"></circle>
-              <circle cx="1319" cy="216" r="4" fill="white" transform="translate(160 242.8) scale(0.8)"
-                class="logo-dot-reveal" style="animation-delay:7800ms"></circle>
-              <circle cx="1356" cy="216" r="4" fill="white" transform="translate(160 242.8) scale(0.8)"
-                class="logo-dot-reveal" style="animation-delay:8600ms"></circle>
-              <circle cx="1392" cy="216" r="4" fill="white" transform="translate(160 242.8) scale(0.8)"
-                class="logo-dot-reveal" style="animation-delay:9400ms"></circle>
-              <circle cx="1428" cy="216" r="4" fill="white" transform="translate(160 242.8) scale(0.8)"
-                class="logo-dot-reveal" style="animation-delay:10200ms"></circle>
-              <circle cx="1464" cy="216" r="4" fill="white" transform="translate(160 242.8) scale(0.8)"
-                class="logo-dot-reveal" style="animation-delay:11000ms"></circle>
-              <circle cx="1501" cy="216" r="4" fill="white" transform="translate(160 242.8) scale(0.8)"
-                class="logo-dot-reveal" style="animation-delay:11800ms"></circle>
-            </mask>
-          </defs>
-          <image href="./images/line-background.webp" width="1600" height="832"
-            data-tsd-source="/src/components/animated-logo.tsx:46:7"></image>
-          <g mask="url(#official-logo)" data-tsd-source="/src/components/animated-logo.tsx:47:7">
-            <path
-              d="M229.00 211.00 L230.00 215.00 L231.00 215.00 L233.00 219.00 L236.00 221.00 L236.00 224.00 L233.00 224.00 L228.00 220.00 L217.00 214.00 L217.00 213.00 L214.00 211.00 L212.00 211.00 L210.50 209.50 L212.00 211.00 L214.00 211.00 L217.00 213.00 L217.00 214.00 L220.00 215.00 L233.00 224.00 L236.00 224.00 L242.00 227.00 L242.00 228.00 L246.00 229.00 L247.00 231.00 L252.57 231.00 L250.00 239.00 L250.00 244.00 L249.00 244.00 L248.00 251.00 L247.00 251.00 L247.00 255.00 L246.00 258.00 L245.00 258.00 L244.00 265.00 L243.00 265.00 L243.00 267.00 L242.00 267.00 L242.00 270.00 L241.00 270.00 L240.00 275.00 L239.00 275.00 L239.00 278.00 L238.00 278.00 L237.00 282.00 L236.00 282.00 L236.00 284.00 L235.00 284.00 L234.00 286.00 L234.00 288.00 L233.00 288.00 L229.00 295.50 L228.00 293.00 L225.00 291.00 L221.00 285.00 L220.00 282.00 L218.00 280.00 L218.00 278.00 L217.00 278.00 L217.00 275.00 L216.00 275.00 L215.00 273.00 L214.00 266.00 L213.00 266.00 L213.00 263.00 L212.00 262.00 L212.00 248.50 L213.00 247.00 L218.00 247.00 L218.00 246.00 L224.00 244.00 L227.00 244.00 L227.00 243.00 L229.00 243.00 L229.00 242.00 L234.00 241.00 L236.00 240.00 L236.00 239.00 L240.00 238.00 L247.00 233.00 L252.57 231.00 L254.00 228.00 L254.00 224.00 L255.00 223.00 L256.00 213.00 L258.00 208.00 L258.00 201.00 L259.00 200.00 L259.00 194.00 L260.00 193.00 L260.00 176.50 L256.00 177.00 L255.00 178.00 L251.00 178.00 L250.00 179.00 L246.00 179.00 L246.00 180.00 L244.00 180.00 L244.00 181.00 L235.00 182.00 L235.00 183.00 L232.00 183.00 L231.00 184.00 L220.00 183.00 L220.00 182.00 L215.00 181.00 L213.00 179.00 L209.25 178.00 L209.00 195.00 L210.00 196.00 L210.00 223.00 L211.00 223.00 L211.00 227.00 L211.00 223.00 L210.00 223.00 L210.50 209.50 L208.00 207.00 L196.00 200.00 L192.00 200.00 L190.00 204.00 L189.00 204.00 L177.00 222.00 L188.00 224.00 L188.00 225.00 L200.00 226.00 L201.00 227.00 L211.00 227.00 L211.00 247.00 L212.00 248.50 L206.00 249.00 L205.00 250.00 L198.00 250.00 L197.00 251.00 L192.00 251.00 L191.00 252.00 L160.50 251.50 L161.00 249.00 L163.00 247.00 L163.00 245.00 L164.00 245.00 L166.00 241.00 L166.00 239.00 L167.00 239.00 L168.00 236.00 L169.00 236.00 L169.00 234.00 L177.00 222.00 L171.00 220.00 L166.00 217.00 L164.00 217.00 L164.00 216.00 L161.00 215.00 L161.00 214.00 L159.00 214.00 L159.00 213.00 L156.00 212.00 L156.00 211.00 L150.00 207.00 L144.00 199.00 L143.00 199.00 L139.00 193.00 L139.00 191.00 L138.00 191.00 L136.00 185.00 L135.00 185.00 L135.00 182.00 L134.00 181.00 L148.00 181.00 L149.00 182.00 L155.00 182.00 L155.00 183.00 L163.00 184.00 L163.00 185.00 L168.00 186.00 L168.00 187.00 L171.00 187.00 L171.00 188.00 L173.00 188.00 L173.00 189.00 L175.00 189.00 L175.00 190.00 L178.00 190.00 L178.00 191.00 L182.00 192.00 L182.00 193.00 L186.00 195.00 L188.00 195.00 L189.00 197.00 L191.00 197.00 L191.00 198.00 L193.50 199.50 L202.00 187.00 L208.00 182.00 L209.25 178.00 L207.00 174.00 L196.00 166.00 L196.00 165.00 L192.00 163.00 L192.00 162.00 L188.00 160.00 L188.00 159.00 L175.00 152.00 L175.00 151.00 L169.00 149.00 L169.00 148.00 L166.00 148.00 L166.00 147.00 L164.00 147.00 L164.00 146.00 L156.00 145.00 L155.00 144.00 L145.00 144.00 L137.00 148.00 L134.00 151.00 L132.00 156.00 L131.00 156.00 L131.00 159.00 L130.00 160.00 L131.00 175.00 L132.00 175.00 L134.00 181.00 L123.00 182.00 L123.00 183.00 L116.00 184.00 L116.00 185.00 L110.00 187.00 L110.00 188.00 L106.00 190.00 L101.00 195.00 L98.00 200.00 L98.00 203.00 L97.00 203.00 L96.00 206.00 L96.00 211.00 L97.00 212.00 L97.00 215.00 L98.00 215.00 L98.00 219.00 L99.00 219.00 L99.00 221.00 L100.00 221.00 L104.00 228.00 L109.00 232.00 L109.00 233.00 L121.00 241.00 L127.00 243.00 L127.00 244.00 L130.00 244.00 L133.00 245.00 L133.00 246.00 L136.00 246.00 L136.00 247.00 L140.00 247.00 L140.00 248.00 L143.00 248.00 L143.00 249.00 L155.00 250.00 L156.00 251.00 L160.50 251.50 L159.00 253.00 L156.00 262.00 L155.00 262.00 L155.00 265.00 L154.00 268.00 L153.00 268.00 L152.00 275.00 L150.00 279.00 L149.00 291.00 L148.00 292.00 L148.00 303.00 L149.00 304.00 L150.00 314.00 L151.00 314.00 L151.00 316.00 L152.00 316.00 L152.00 318.00 L157.00 326.00 L158.00 326.00 L161.00 330.00 L164.00 331.00 L164.00 332.00 L166.00 332.00 L166.00 333.00 L172.00 335.00 L182.00 335.00 L183.00 334.00 L186.00 334.00 L189.00 333.00 L189.00 332.00 L192.00 332.00 L192.00 331.00 L194.00 331.00 L194.00 330.00 L200.00 327.00 L209.00 320.00 L215.00 314.00 L215.00 313.00 L217.00 312.00 L220.00 307.00 L221.00 307.00 L225.00 302.00 L226.00 299.00 L228.00 298.00 L229.00 295.50 L235.00 302.00 L236.00 302.00 L236.00 303.00 L237.00 303.00 L237.00 304.00 L242.00 307.00 L242.00 308.00 L252.00 313.00 L256.00 313.00 L257.00 314.00 L267.00 313.00 L267.00 312.00 L269.00 312.00 L276.00 306.00 L278.00 301.00 L279.00 301.00 L280.00 294.00 L281.00 293.00 L280.00 278.00 L279.00 278.00 L279.00 275.00 L278.00 272.00 L277.00 272.00 L277.00 269.00 L276.00 269.00 L271.00 257.00 L264.00 246.00 L261.00 243.00 L260.00 239.00 L253.00 235.00 L252.57 231.00 L273.00 232.00 L274.00 231.00 L284.00 230.00 L284.00 229.00 L289.00 228.00 L289.00 227.00 L295.00 225.00 L295.00 224.00 L300.00 222.00 L322.00 207.00 L322.00 206.00 L330.00 202.00 L333.33 202.33 L334.00 210.00 L335.00 211.00 L334.00 224.00 L333.00 227.00 L332.00 227.00 L331.00 232.00 L330.00 232.00 L329.00 235.00 L328.00 235.00 L328.00 237.00 L326.00 238.00 L325.00 241.00 L324.00 241.00 L323.00 243.00 L320.00 244.00 L320.00 245.00 L317.00 246.00 L317.00 247.00 L314.00 247.00 L314.00 248.00 L312.00 248.00 L312.00 249.00 L308.00 249.00 L307.00 250.00 L293.00 249.00 L293.00 248.00 L287.00 247.00 L281.00 245.00 L281.00 244.00 L277.00 244.00 L277.00 243.00 L271.00 242.00 L271.00 241.00 L267.00 241.00 L267.00 240.00 L262.00 238.00 L259.00 239.00 L256.00 237.00 L256.00 236.00 L253.00 235.00 L252.57 231.00 L264.00 222.00 L264.00 221.00 L265.00 221.00 L265.00 220.00 L266.00 220.00 L272.00 214.00 L272.00 213.00 L274.00 212.00 L277.00 207.00 L278.00 207.00 L279.00 204.00 L280.00 204.00 L281.00 201.00 L282.00 201.00 L282.00 199.00 L283.00 199.00 L284.00 196.00 L285.00 196.00 L285.00 193.00 L286.00 193.00 L287.00 189.00 L288.00 189.00 L288.00 186.00 L289.00 186.00 L289.00 184.00 L290.00 184.00 L291.00 177.00 L293.00 174.00 L293.00 164.00 L294.00 163.00 L293.00 150.00 L292.00 149.00 L292.00 146.00 L291.00 146.00 L290.00 138.00 L288.00 135.00 L288.00 133.00 L287.00 133.00 L286.00 129.00 L285.00 129.00 L284.00 125.00 L283.00 125.00 L283.00 123.00 L282.00 123.00 L277.00 115.00 L276.00 115.00 L276.00 114.00 L275.00 114.00 L275.00 113.00 L274.00 113.00 L269.00 107.00 L265.00 105.00 L265.00 104.00 L262.00 102.00 L259.00 101.00 L259.00 100.00 L254.00 99.00 L254.00 98.00 L252.00 98.00 L252.00 97.00 L237.00 97.00 L234.00 98.00 L234.00 99.00 L232.00 99.00 L232.00 100.00 L230.00 100.00 L225.00 104.00 L225.00 105.00 L221.00 108.00 L216.00 118.00 L215.00 118.00 L215.00 121.00 L214.00 121.00 L214.00 124.00 L213.00 124.00 L213.00 127.00 L212.00 127.00 L212.00 132.00 L211.00 133.00 L210.00 143.00 L209.00 144.00 L209.00 172.00 L208.00 173.00 L209.25 178.00 L225.00 163.00 L232.00 159.00 L232.00 158.00 L236.00 157.00 L236.00 156.00 L238.00 156.00 L238.00 155.00 L241.00 154.00 L247.00 154.00 L247.00 155.00 L249.00 155.00 L249.00 156.00 L252.00 157.00 L256.00 162.00 L257.00 165.00 L258.00 165.00 L258.00 168.00 L259.00 168.00 L259.00 171.00 L260.00 172.00 L260.00 176.50 L267.00 176.00 L268.00 175.00 L291.00 175.00 L294.00 176.00 L302.00 176.00 L306.00 178.00 L312.00 179.00 L323.00 186.00 L327.00 192.00 L328.00 192.00 L335.00 205.00 L337.00 205.00 L338.00 207.00 L342.00 211.00 L346.00 213.00 L346.00 214.00 L349.00 214.00 L349.00 215.00 L351.00 215.00 L351.00 216.00 L355.00 216.00 L356.00 217.00 L366.00 215.00 L366.00 212.00 L365.00 211.00 L358.00 206.00 L355.00 205.00 L355.00 204.00 L349.00 202.00 L349.00 201.00 L340.00 201.00 L339.00 200.00 L336.00 200.00 L333.33 202.33 L336.00 200.00 L339.00 200.00 L340.00 201.00 L349.00 201.00 L349.00 202.00 L355.00 204.00 L355.00 205.00 L358.00 206.00 L365.00 211.00 L366.00 214.00 L371.00 214.00 L371.00 216.00 L375.00 223.00 L382.00 230.00 L388.00 232.00 L388.00 233.00 L392.00 233.00 L393.00 234.00 L399.50 234.00 L406.00 232.00 L406.00 231.00 L408.00 231.00 L408.00 230.00 L410.00 230.00 L410.00 229.00 L416.00 224.00 L419.00 218.00 L420.00 218.00 L420.00 216.00 L421.00 216.00 L421.00 214.00 L422.00 212.00 L423.00 212.00 L423.00 209.00 L424.00 209.00 L424.00 207.00 L425.00 205.00 L426.00 205.00 L426.00 202.00 L427.00 202.00 L427.00 200.00 L428.00 200.00 L428.00 198.00 L429.00 198.00 L429.00 196.00 L430.00 196.00 L433.00 190.00 L434.00 190.00 L439.00 184.00 L442.00 183.00 L442.00 182.00 L444.00 182.00 L444.00 181.00 L450.00 179.00 L459.00 179.00 L468.00 183.00 L468.00 184.00 L472.00 186.00 L472.00 187.00 L477.00 191.00 L479.00 195.00 L480.00 195.00 L482.00 199.00 L483.00 199.00 L484.00 202.00 L485.00 202.00 L486.00 205.00 L488.00 206.00 L488.00 208.00 L491.00 210.00 L491.00 212.00 L492.00 212.00 L492.00 213.00 L493.00 213.00 L493.00 214.00 L494.00 214.00 L494.00 215.00 L500.00 221.00 L501.00 221.00 L502.00 223.00 L505.00 224.00 L505.00 225.00 L507.00 225.00 L507.00 226.00 L511.00 228.00 L517.00 230.00 L521.00 230.00 L522.00 231.00 L527.00 231.00 L535.00 228.00 L538.00 228.00 L538.00 227.00 L544.00 225.00 L544.00 224.00 L547.00 223.00 L547.00 222.00 L549.00 222.00 L549.00 221.00 L552.00 220.00 L552.00 219.00 L556.00 217.00 L556.00 216.00 L562.00 213.00 L563.00 211.00 L565.00 211.00 L566.00 209.00 L570.00 208.00 L571.00 206.00 L574.00 206.00 L574.00 205.00 L577.00 204.00 L577.00 203.00 L580.00 203.00 L580.00 202.00 L582.00 202.00 L582.00 201.00 L592.00 200.00 L593.00 199.00 L608.00 200.00 L620.00 204.00 L620.00 205.00 L626.00 207.00 L626.00 208.00 L629.00 209.00 L629.00 210.00 L633.00 211.00 L634.00 213.00 L638.00 214.00 L638.00 215.00 L641.00 216.00 L641.00 217.00 L643.00 217.00 L643.00 218.00 L646.00 219.00 L646.00 220.00 L648.00 220.00 L648.00 221.00 L650.00 221.00 L650.00 222.00 L652.00 222.00 L652.00 223.00 L654.00 223.00 L654.00 224.00 L656.00 224.00 L656.00 225.00 L658.00 225.00 L661.00 227.00 L663.00 227.00 L663.00 228.00 L666.00 228.00 L673.00 231.00 L679.00 231.00 L680.00 232.00 L694.00 232.00 L695.00 231.00 L701.00 231.00 L709.00 228.00 L712.00 228.00 L712.00 227.00 L715.00 227.00 L715.00 226.00 L717.00 226.00 L717.00 225.00 L720.00 225.00 L720.00 224.00 L722.00 224.00 L722.00 223.00 L724.00 223.00 L724.00 222.00 L726.00 222.00 L726.00 221.00 L728.00 221.00 L728.00 220.00 L730.00 220.00 L730.00 219.00 L732.00 219.00 L732.00 218.00 L734.00 218.00 L734.00 217.00 L737.00 217.00 L737.00 216.00 L743.00 214.00 L743.00 213.00 L745.00 213.00 L745.00 212.00 L747.00 212.00 L747.00 211.00 L750.00 211.00 L750.00 210.00 L752.00 210.00 L752.00 209.00 L755.00 209.00 L761.00 206.00 L774.00 205.00 L775.00 204.00 L790.00 204.00 L791.00 205.00 L803.00 206.00 L804.00 207.00 L815.00 209.00 L818.00 211.00 L821.00 211.00 L828.00 214.00 L832.00 214.00 L833.00 215.00 L836.00 215.00 L836.00 216.00 L845.00 217.00 L846.00 218.00 L853.00 218.00 L854.00 219.00 L884.00 219.00 L885.00 218.00 L928.00 217.00 L929.00 216.00 L978.00 216.00 L979.00 217.00 L1047.00 217.00 L1048.00 216.00 L1050.00 217.00 L1128.00 217.00 L1129.00 216.00 L1170.00 216.00 L1171.00 217.00 L1180.00 217.00 L1181.00 216.00 L1184.00 216.00 L1186.00 217.00"
-              transform="translate(160 242.8) scale(0.8)" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" data-tsd-source="/src/components/animated-logo.tsx:48:9">
-            </path>
-            <image href="./images/line.webp" x="160" y="242.8"
-              width="1280" height="346.4" class="mix-blend-multiply"></image>
-          </g>
-        </svg>
-        <p class="mt-10 max-w-xl text-base font-light leading-relaxed">We tell computers what we want in our own
-          words. They hear something else. This book explores the space in between, in plain language for
-          everyone.</p>
-        <form class="mt-8 max-w-md" novalidate=""><label for="email" class="text-sm font-normal">Get launch news
-            by email</label>
-          <div class="mt-2 flex flex-col gap-2 sm:flex-row"><input id="email" type="email" autocomplete="email"
-              required="" placeholder="you@example.com"
-              class="min-w-0 flex-1 rounded-md border border-input bg-background px-4 py-3 text-base font-light outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
-              value=""><button type="submit"
-              class="cursor-pointer rounded-md bg-primary px-6 py-3 text-base font-normal text-primary-foreground transition-opacity hover:opacity-85 disabled:opacity-60">Join
-              the list</button></div>
-          <output aria-live="polite" class="mt-3 min-h-6 text-sm text-muted-foreground"></output>
-        </form>
-      </section>
-      <section aria-labelledby="author" class="border-t border-border py-12">
-        <div class="flex items-center gap-6"><img src="./images/carlos_almonte_portrait.jpeg"
-            alt="Portrait of Carlos D. Almonte" width="800" height="800" loading="lazy"
-            class="size-24 shrink-0 rounded-full object-cover contrast-110 brightness-105 sm:size-28">
-          <div class="min-w-0">
-            <p class="text-sm font-normal text-muted-foreground">Written by</p>
-            <h2 id="author" class="mt-1 text-2xl font-light tracking-tight">Carlos D. Almonte</h2><a
-              href="https://linkedin.com/in/carlos-xoxo-almonte" target="_blank" rel="noopener noreferrer"
-              aria-label="Carlos D. Almonte on LinkedIn"
-              class="mt-3 inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-foreground hover:text-background"><svg
-                xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                class="lucide lucide-linkedin" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
-                </path>
-                <rect width="4" height="12" x="2" y="9"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg></a>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Navigation (Shared Shell) -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-paper-edge sticky top-0 z-20">
+      <div class="max-w-5xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="/lost-in-translation"
+          class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-deep rounded-sm">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ALJJyrAgryf2Gpt6pf-tO56qrI0X3S4bumNR6FZle2RntaKRfbj5fBcN6qYVl5CkVXIavQRtPl0MQKR-QlU6ziEQd2p72XzFCVcEnhAyCgucnYeP2pxM_AR8H7ZJvxBaK16Cub5I9906QAMkElL16xOSpC7fM96E27fMSAhl7OsPoELXY2tO4eQEjRBmlUcRbOeHqdaRJb9ENZnIE4ahhH_bYW4QT5t0MYA_YNebTNJDa91ups74zQ3_vYVsEzlxMbZgZ2Y"
+            alt="Lost in Translation monogram" class="w-8 h-8 rounded-sm border border-paper-edge object-cover"
+            data-stitch-original-src="02682fbfffda21b7===../../images/android-chrome-512x512.png">
+          <span class="font-title text-title-md text-ink-deep" data-design-text-token="title-md">Lost in
+            Translation</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <!-- <a href="/lost-in-translation" aria-current="page"
+            class="font-label text-label-lg text-ink-deep border-b border-ink-deep pb-gutter-xs"
+            data-design-text-token="label-lg">The Book</a> -->
+          <a href="/lost-in-translation/excerpts_1"
+            class="font-label text-label-lg text-light-on-surface-variant hover:text-ink-deep transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Chapter 3</a>
+          <a href="/lost-in-translation/excerpts_2"
+            class="font-label text-label-lg text-light-on-surface-variant hover:text-ink-deep transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Chapter 22</a>
+          <a href="#subscribe" data-component-id="button-primary" data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center rounded-full bg-ink-deep text-paper-pure px-gutter-lg py-gutter-sm transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-deep">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Join the Waitlist</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Editorial Studio Split Hero -->
+    <section id="top" class="w-full bg-light-surface-container-low border-b border-paper-edge">
+      <div
+        class="max-w-5xl mx-auto px-gutter-xl py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Left Column: Title, Copy & Subscription Form -->
+        <div class="md:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant"
+              data-design-text-token="label-sm">
+              Publishing Feb 27, 2027 · Paperback &amp; Kindle
+            </span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-ink-deep text-balance"
+              data-design-text-token="display-lg">
+              Lost in Translation
+            </h1>
+            <p class="font-headline text-headline-md text-light-on-surface-variant text-pretty"
+              data-design-text-token="headline-md">
+              How Computers Understand Human Instructions
+            </p>
+          </div>
+
+          <p class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty"
+            data-design-text-token="body-lg">
+            We tell computers what we want in our own words. They hear something else. This book explores the space in
+            between, in plain language for everyone.
+          </p>
+
+          <form id="subscribe" class="max-w-md flex flex-col gap-gutter-sm" novalidate>
+            <label for="email" class="font-label text-label-lg text-ink-deep" data-design-text-token="label-lg">
+              Get launch news by email
+            </label>
+            <div class="flex flex-col sm:flex-row gap-gutter-sm">
+              <input id="email" type="email" required autocomplete="email" placeholder="you@example.com"
+                class="flex-1 min-w-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm font-body text-body-md text-ink-deep placeholder:text-light-on-surface-variant focus:border-ink-deep focus:ring-0 focus:outline-none">
+              <button type="submit" data-component-id="button-primary" data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center rounded-full bg-ink-deep text-paper-pure px-gutter-lg py-gutter-sm transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-deep shrink-0">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Join the list</span>
+              </button>
+            </div>
+            <output aria-live="polite" class="mt-3 min-h-6 text-sm text-muted-foreground"></output>
+          </form>
+        </div>
+
+        <!-- Right Column: Book Cover Showcase -->
+        <div class="md:col-span-5 flex justify-center">
+          <div
+            class="w-72 rounded-sm bg-light-surface-container-lowest border border-paper-edge shadow-xl overflow-hidden">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrDeswvlVbyrQLc9_k9u5y2fnofKJegTAaLU9QU5bbjv7E20dfGUwfj9D9UPNeGgskSRcqM0STV8X72W-qk3wACdJCVvxhg6c1KQDSSkcsyH1OWNX7zX0uc4RLicsjYd9ujH98nMbY4oFXNF5jW8F0YS0vHPg7AMZar7oqfiH_0IK73VYf4qtc3y9f0isRcHaRLaxzXrXPWVczGHCC94w7tkbOm1cNIAKBS5xelezOo9m7v2wu3s2Xqb6GOVmM9C_oo56VYcXqmw1p54_KN0DFnmug"
+              alt="Lost in Translation by Carlos Dario Almonte — Front Cover" class="w-full h-auto block"
+              data-stitch-original-src="6c979cb05290b2e3===../../images/book-cover-front-v1p-kindle-1600x2560.jpg">
           </div>
         </div>
-      </section>
-      <footer class="text-sm font-light text-muted-foreground">© 2027 Lost in Translation · How Computers Understand
-        Human Instructions · Publishing 2027 · <a class="text-primary hover:underline"
-          href="/lost-in-translation/privacy-policy">Privacy Policy</a>
-        <div>
-          <span>
-            <h4>info@carlos-almonte.com</h4>
-          </span>
-        </div>
-      </footer>
-    </div>
-  </main>
+
+      </div>
+    </section>
+
+    <!-- Early Excerpts & Author Band -->
+    <main class="flex-1 w-full bg-light-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-gutter-xl py-section flex flex-col gap-section">
+
+        <!-- Read Early Excerpts -->
+        <section aria-labelledby="excerpts-heading" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant"
+              data-design-text-token="label-sm">Inside the Book</span>
+            <h2 id="excerpts-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-deep"
+              data-design-text-token="headline-lg">
+              Read Early Excerpts
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <a href="/lost-in-translation/excerpts_1" data-component-id="card-interactive" data-component-type="card"
+              data-component-variant="interactive"
+              class="h-full rounded-md bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-deep">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant"
+                  data-design-text-token="label-sm">Chapter 3</span>
+                <h3 class="font-title text-title-md text-ink-deep" data-design-text-token="title-md">Binary: Translating
+                  Into Electricity</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
+                  data-design-text-token="body-md">
+                  How digital circuits interpret continuous voltage ranges as discrete zeroes and ones.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ink-deep"
+                data-design-text-token="label-lg">
+                Read excerpt <span class="material-symbols-outlined text-title-md"
+                  aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="/lost-in-translation/excerpts_2" data-component-id="card-interactive-2" data-component-type="card"
+              data-component-variant="interactive"
+              class="h-full rounded-md bg-light-surface-container-lowest p-gutter-lg border border-light-outline-variant flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-deep">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant"
+                  data-design-text-token="label-sm">Chapter 22</span>
+                <h3 class="font-title text-title-md text-ink-deep" data-design-text-token="title-md">Security: Salting
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
+                  data-design-text-token="body-md">
+                  How random salts ensure identical passwords never produce the same stored hash.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-ink-deep"
+                data-design-text-token="label-lg">
+                Read excerpt <span class="material-symbols-outlined text-title-md"
+                  aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Author Section -->
+        <section aria-labelledby="author-editorial" class="border-t border-paper-edge pt-gutter-xl">
+          <div class="flex items-center gap-gutter-lg">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrBEBqpb9UMr1IHiRFBwpxoU9EfTnX3dJ_uunWT-ZP4-seoxCLL-DZo72U6mCR9qSKEGqEI3PstB55Sqmir0aXHyYDJai2BKkYxsVu9TMMKS1WRpwQgg9_oL0aqgy5BKcYnFcZmfnv1PgwDnLudC5JzfZ9y-MsF6pWDlSoXC7Tx4-M0IgeqRMNGFN_y04aYsm_gyxjuzp2O-II2TkSX9pSxQZVXVUVtOD2_JpeWIQAvGn38IZZMIRlvbCgLm"
+              alt="Portrait of Carlos D. Almonte"
+              class="w-24 h-24 rounded-full object-cover object-top border border-light-outline-variant shrink-0"
+              data-stitch-original-src="f2fdf439b88af11f===../../uploads/professional_portrait_compressed-972f30.jpg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-md text-light-on-surface-variant"
+                data-design-text-token="body-md">Written by</span>
+              <h2 id="author-editorial" class="font-headline text-headline-md text-ink-deep"
+                data-design-text-token="headline-md">
+                Carlos D. Almonte
+              </h2>
+              <a href="https://linkedin.com/in/carlos-xoxo-almonte" target="_blank" rel="noopener noreferrer"
+                aria-label="Carlos D. Almonte on LinkedIn"
+                class="mt-gutter-xs inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-ink-deep hover:bg-ink-deep hover:text-paper-pure transition-colors duration-state-change ease-state-change">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" height="18" width="18" stroke="currentColor"
+                  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect height="12" width="4" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Website Footer -->
+    <footer class="w-full bg-light-surface-container-low border-t border-paper-edge">
+      <div class="max-w-5xl mx-auto px-gutter-xl py-gutter-xl flex flex-col items-center text-center gap-gutter-xs">
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          © 2027 Lost in Translation · How Computers Understand Human Instructions · Publishing 2027 · <a
+            href="/lost-in-translation/privacy-policy"
+            class="underline hover:text-ink-deep transition-colors duration-state-change ease-state-change">Privacy
+            Policy</a>
+        </p>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          <a href="mailto:info@carlos-almonte.com"
+            class="hover:text-ink-deep transition-colors duration-state-change ease-state-change">info@carlos-almonte.com</a>
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('subscribe');
+      var input = document.getElementById('email-editorial');
+      var status = document.getElementById('editorial-status');
+      if (!form || !input || !status) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var value = input.value.trim();
+        if (!value || value.indexOf('@') === -1) {
+          status.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        status.textContent = 'You are on the list. Launch updates will be sent to ' + value + '.';
+        input.value = '';
+      });
+    })();
+  </script>
   <script src="./assets/subscribe-email.js" defer></script>
 </body>
 
