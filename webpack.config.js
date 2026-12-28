@@ -131,6 +131,22 @@ module.exports = {
       filename: "lost-in-translation/privacy-policy/index.html",
       minify: htmlMinify,
     }),
+        new HtmlWebpackPlugin({
+      template: path.resolve(
+        __dirname,
+        "lost-in-translation/excerpts_1/index.html",
+      ),
+      filename: "lost-in-translation/excerpts_1/index.html",
+      minify: htmlMinify,
+    }),
+        new HtmlWebpackPlugin({
+      template: path.resolve(
+        __dirname,
+        "lost-in-translation/excerpts_2/index.html",
+      ),
+      filename: "lost-in-translation/excerpts_2/index.html",
+      minify: htmlMinify,
+    }),
     new SubresourceIntegrityPlugin({
       hashFuncNames: ['sha384'],
       enabled: 'auto',
