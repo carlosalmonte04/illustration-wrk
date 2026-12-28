@@ -127,6 +127,18 @@ jobs:
             --content-type "text/html; charset=utf-8" \
             --cache-control "public,max-age=60"
 
+          aws s3 cp \
+            "${PRIVACY_PAGE}" \
+            "s3://${BUCKET}/lost-in-translation/excerpts_1/index.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public,max-age=60"
+
+          aws s3 cp \
+            "${PRIVACY_PAGE}" \
+            "s3://${BUCKET}/lost-in-translation/excerpts_2/index.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public,max-age=60"
+
           # S3 REST origins do not resolve directory index documents for nested paths.
           aws s3api put-object \
             --bucket "${BUCKET}" \
