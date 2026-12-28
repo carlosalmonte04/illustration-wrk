@@ -108,12 +108,8 @@ jobs:
           BUCKET="${{ secrets.AWS_S3_BUCKET }}"
           PAGE="./dist/lost-in-translation/index.html"
           PRIVACY_PAGE="./dist/lost-in-translation/privacy-policy/index.html"
-
-          aws s3 cp \
-            "${PAGE}" \
-            "s3://${BUCKET}/lost-in-translation" \
-            --content-type "text/html; charset=utf-8" \
-            --cache-control "public,max-age=60"
+          EXCERPT_1_PAGE="./dist/lost-in-translation/excerpt_1/index.html"
+          EXCERPT_2_PAGE="./dist/lost-in-translation/excerpt_2/index.html"
 
           aws s3 cp \
             "${PAGE}" \
@@ -128,13 +124,13 @@ jobs:
             --cache-control "public,max-age=60"
 
           aws s3 cp \
-            "${PRIVACY_PAGE}" \
+            "${EXCERPT_1_PAGE}" \
             "s3://${BUCKET}/lost-in-translation/excerpts_1/index.html" \
             --content-type "text/html; charset=utf-8" \
             --cache-control "public,max-age=60"
 
           aws s3 cp \
-            "${PRIVACY_PAGE}" \
+            "${EXCERPT_2_PAGE}" \
             "s3://${BUCKET}/lost-in-translation/excerpts_2/index.html" \
             --content-type "text/html; charset=utf-8" \
             --cache-control "public,max-age=60"
