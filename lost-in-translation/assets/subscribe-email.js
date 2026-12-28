@@ -246,6 +246,7 @@
                     value: 1,
                     currency: "USD"
                 });
+                fbq('track', 'Lead');
             }
 
             submittedEmails.set(email, true);
