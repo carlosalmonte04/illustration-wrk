@@ -108,8 +108,8 @@ jobs:
           BUCKET="${{ secrets.AWS_S3_BUCKET }}"
           PAGE="./dist/lost-in-translation/index.html"
           PRIVACY_PAGE="./dist/lost-in-translation/privacy-policy/index.html"
-          EXCERPT_1_PAGE="./dist/lost-in-translation/excerpt_1/index.html"
-          EXCERPT_2_PAGE="./dist/lost-in-translation/excerpt_2/index.html"
+          EXCERPT_1_PAGE="./dist/lost-in-translation/excerpts_1/index.html"
+          EXCERPT_2_PAGE="./dist/lost-in-translation/excerpts_2/index.html"
 
           aws s3 cp \
             "${PAGE}" \
