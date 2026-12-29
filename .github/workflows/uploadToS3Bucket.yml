@@ -162,6 +162,15 @@ jobs:
             ./portfolio-visit-notify \
             "s3://${BUCKET}/portfolio-visit-notify/"
 
+      - name: Configure AWS Credentials For Cloudfront Cache Invalidation
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::262996808057:role/github-cloudfront-user
+          aws-region: ${{ secrets.AWS_REGION }}
+          retry-max-attempts: 3
+          output-credentials: true
+          unset-current-credentials: true
+
       - name: Invalidate CloudFront cache
         env:
           CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
