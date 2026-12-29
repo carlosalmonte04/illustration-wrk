@@ -19,8 +19,7 @@ const ses = new SESv2Client({
 
 const CONTACT_LIST = process.env.SES_CONTACT_LIST || "LostInTranslation";
 
-const FROM_EMAIL =
-  process.env.SES_FROM_EMAIL || "info@carlos-almonte.com";
+const FROM_EMAIL = "Lost in Translation <no-reply@mail.booklostintranslation.com>";
 
 const CONFIGURATION_SET = process.env.SES_CONFIGURATION_SET;
 
