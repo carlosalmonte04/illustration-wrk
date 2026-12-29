@@ -25,7 +25,7 @@ const CONFIGURATION_SET = process.env.SES_CONFIGURATION_SET;
 
 const UNSUBSCRIBE_ENDPOINT = process.env.UNSUBSCRIBE_ENDPOINT;
 
-const HTML_FILE = process.env.HTML_FILE || "./assets/excerpts_1.html";
+const HTML_FILE = process.env.HTML_FILE || "./assets/excerpts_1/index.html";
 
 const SUBJECT =
   process.env.EMAIL_SUBJECT ||
