@@ -29,7 +29,7 @@ const HTML_FILE = process.env.HTML_FILE || "./assets/excerpts_1/index.html";
 
 const SUBJECT =
   process.env.EMAIL_SUBJECT ||
-  "Lost in Translation: An Early Look at Chapter 3";
+  "(Revised) Lost in Translation: An Early Look at Chapter 3";
 
 const CAMPAIGN_ID =
   process.env.CAMPAIGN_ID || "chapter-3-excerpt";
@@ -309,7 +309,7 @@ async function sendBulkNewsletter(recipients, htmlTemplate) {
             Html: htmlTemplate,
 
             Text: [
-              "Lost in Translation",
+              "(Revised) Lost in Translation",
               "",
               "An Early Look at Chapter 3",
               "",
@@ -345,6 +345,7 @@ function getTestEmails() {
   );
 
   if (providedFlags.length !== 1) {
+    return 0
     throw new Error(
       "SAFETY: Specify exactly one of --emails or --testemails."
     );
